@@ -2,6 +2,9 @@
 Andon is a Continuous Delivery (CD) platform and boilerplate which uses Docker container based testing environments with multiple different resources and tools. To achieve this, Andon utilizes GoCD, Docker containers, Robot Framework and Service Virtualization. Also OWASP ZAP, Selenium grid, SonarQube and HP Fortify can be utilized. The main benefit is to get all of these services deployed as a part of your CD pipe as easily as possible.
 Image 1 is an overview of how the system works. There is also possibility to run tests on outside hosts if that is needed. Main point is to have all defined (code, tests, cd pipe configuration, deployment scripts) in source code which GoCD then executes when it detects a change on your SCM system. 
 
+![Andon Overview](https://github.com/tieto-andon/andon/blob/master/andon_overview.png)
+
+Image1: Andon Overview
 
 # Abbreviations
 CD	Continuous Delivery
@@ -40,6 +43,7 @@ If you use CA Service Virtualization (SV) you need to have an SV MARI file of yo
 | Robot Framework  | Python 2.7  | andon/andon-gocd-agent-python2.7-robot  | robot_framework: true  |
 | Python  | Python 2.7  | andon/andon-gocd-agent-python2.7 | python: 2.7  |
 | Python  | Python 3.5  | andon/andon-gocd-agent-python3.5 | python: 3.5  |
+
 Table 1: List of supported compiling environments
 
 ## Minimum/recommended requirements
@@ -48,6 +52,7 @@ Table 1: List of supported compiling environments
 | vCPU | 2 x vCPU | 8 x vCPU |
 | Memory | 8 GB RAM | 24 GB RAM |
 | Disk | 70 GB | 500 GB |
+
 Table 2: Minimum/recommended requirements
 
 # Installation
@@ -57,7 +62,10 @@ You can deploy Andon from Tieto DevOps Space or by contacting Andon-users for an
 •	[On-Site installation] (https://tietodevops.slack.com)
 
 # Setup
-1. Open Andon Engine url (http://<hostname>:8891) in browser.
+1. Open Andon Engine url (http://<hostname>:8151) in browser.
+![Andon Engine UI](https://github.com/tieto-andon/andon/blob/master/Andon_main.png)
+
+Image 2: Andon Engine UI
 
 a) Select the version control system (GIT/SVN) your project is using.
 
@@ -70,6 +78,9 @@ d) Select **Import**
 2) Select **Settings**
 
 a) Fill in needed Environment value name(s) and value(s). If you want value to be unseen, please select Secure check box to crypt the value.
+![Andon Engine UI Environment values](https://github.com/tieto-andon/andon/blob/master/Andon_configuration.png)
+
+Image 3: Andon Engine UI Environment values
 
 b) Select **Add** to fill in created environment value name and value.
 
@@ -81,7 +92,15 @@ d) Select **GoCD tab** to change the scale of current agents or update agent ver
 
 a) Pipelines are created and you can see all projects that were defined earlier. More information from [GoCD user guide](https://github.com/gocd/docs.go.cd) 
 
+![Example of project pipelines view in GoCD.](https://github.com/tieto-andon/andon/blob/master/gocd.png)
+
+Image 4: Example of project pipelines view in GoCD.
+
 b) Each projects can be explored by selecting links inside of the project block.
+
+![Example of the project pipeline in GoCD](https://github.com/tieto-andon/andon/blob/master/catalog_master.png)
+
+Image 5: Example of the project pipeline in GoCD.
 
 # Andon.yml parameters
 Andon.yml is configuration file for Andon.
