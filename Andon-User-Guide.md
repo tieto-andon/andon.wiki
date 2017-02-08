@@ -17,10 +17,10 @@ SV	Service Virtualization
 
 # Prerequisites for Andon
 ## Environment requirements
-Ubuntu 14.0.4
-CentOS 7
-Docker 1.13
-Docker Compose 1.10
+Ubuntu 16.04 <br>
+CentOS 7 <br>
+Docker 1.13 <br>
+Docker Compose 1.10 <br>
 
 ## SW Project requirements
 Minimum requirement for your project is to have something compilable in version control system. It is possible to install the build and test tools on fly to the environments and there are a couple of predefined supported compiling environments available (Table 1). Then you add a minimum andon.yml file to your root folder in your version control system. Basically one andon.yml file defines one pipeline in your whole continuous delivey pipeline.
@@ -63,40 +63,41 @@ You can deploy Andon from Tieto DevOps Space or by contacting Andon-users for an
 
 # Setup
 1. Open Andon Engine url (http://<hostname>:8151) in browser.
+
 ![Andon Engine UI](https://github.com/tieto-andon/andon/blob/master/Andon_main.png)
 
 Image 2: Andon Engine UI
 
-a) Select the version control system (GIT/SVN) your project is using.
+  * Select the version control system (GIT/SVN) your project is using.
 
-b) Fill in username/password and project url, branch and working directory. Note that you can add several urls for Andon and only https is supported. You need to fill in projects in dependency order.
+  * Fill in username/password and project url, branch and working directory. Note that you can add several urls for Andon and only https is supported. You need to fill in projects in dependency order.
 
-c) In case there are multiple projects to import and they have dependencies mentioned in andon.yml, those projects needs to imported in correct order.
+  * In case there are multiple projects to import and they have dependencies mentioned in andon.yml, those projects needs to imported in correct order.
 
-d) Select **Import**
+  * Select **Import**
 
-2) Select **Settings**
+2. Select **Settings**
 
-a) Fill in needed Environment value name(s) and value(s). If you want value to be unseen, please select Secure check box to crypt the value.
+  * Fill in needed Environment value name(s) and value(s). If you want value to be unseen, please select Secure check box to crypt the value.
 ![Andon Engine UI Environment values](https://github.com/tieto-andon/andon/blob/master/Andon_configuration.png)
 
 Image 3: Andon Engine UI Environment values
 
-b) Select **Add** to fill in created environment value name and value.
+  * Select **Add** to fill in created environment value name and value.
 
-c) Select **SSH keys** tab to fill in SSH private key name and key. Once SSH key has been uploaded, it can be used in the scripts from directory /etc/andon/ssh_keys 
+  * Select **SSH keys** tab to fill in SSH private key name and key. Once SSH key has been uploaded, it can be used in the scripts from directory /etc/andon/ssh_keys 
 
-d) Select **GoCD tab** to change the scale of current agents or update agent version. In case one wants to have own agent, contact via Andon-slack-channel. User may install missing tools to agent on the fly.
+  * Select **GoCD tab** to change the scale of current agents or update agent version. In case one wants to have own agent, contact via Andon-slack-channel. User may install missing tools to agent on the fly.
 
-3) Select GoCD
+3. Select GoCD
 
-a) Pipelines are created and you can see all projects that were defined earlier. More information from [GoCD user guide](https://github.com/gocd/docs.go.cd) 
+  * Pipelines are created and you can see all projects that were defined earlier. More information from [GoCD user guide](https://github.com/gocd/docs.go.cd) 
 
 ![Example of project pipelines view in GoCD.](https://github.com/tieto-andon/andon/blob/master/gocd.png)
 
 Image 4: Example of project pipelines view in GoCD.
 
-b) Each projects can be explored by selecting links inside of the project block.
+  * Each projects can be explored by selecting links inside of the project block.
 
 ![Example of the project pipeline in GoCD](https://github.com/tieto-andon/andon/blob/master/catalog_master.png)
 
