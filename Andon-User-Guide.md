@@ -88,43 +88,224 @@ Andon.yml is configuration file for Andon.
 Every project needs to have its own andon.yml-file which should be placed in the projects in the projects root directory.
 ### General
 General is optional, common pipeline properties which are defined for whole project.
-```
+```yml
     general:
        whitelist: 	
-          true – pipeline is started if project code is changed 
-          false – pipeline is started if any code is changed in the same repository
+          true # pipeline is started if project code is changed 
+          false # pipeline is started if any code is changed in the same repository
        pipeline_base_name: 
-          <name> - it is used in pipeline, name is fetched from pom.xml, but if it is defined here separately,
+          <name> # it is used in pipeline, name is fetched from pom.xml, but if it is defined here separately,
           this is used in pipeline.
        dependency:
-          Project (pipeline) name and its stage. Note, if project name is changed in pipeline_base_name, that 
+          # Project (pipeline) name and its stage. Note, if project name is changed in pipeline_base_name, that 
           will be used.
 ```
 ### Pre-stage
 Pre-stage is optional and is executed before any other stages. This may be useful when deploying test environments somewhere else or resetting test data on test databases.
-```
+```yml
     pre_stage:  
-	    go_cd_agent_props:  - defines in which go_cd_agent commands are executed
-            custom_cmd:  - defines which commands are executed in agent. 
+	    go_cd_agent_props:  # defines in which go_cd_agent commands are executed
+            custom_cmd:  # defines which commands are executed in agent. 
 
+```
+### Compile
+```yml
+compile: 
+   go_cd_agent_props:  # defines in which go_cd_agent commands are executed
+   sonarqube: 
+      true # Defines that SonarQube is used.
+      false # Defines that SonarQube is not used.
+   stages:  # Defines ordered stages which are executed in compile-phase.
+      stage: # Defines build unique name
+         jobs: # Defines which jobs are executed in stage.
+	   job: # Defines jobs unique name
+   	      tasks: # Defines ordered list of tasks to execute in defined job.
+                task: # Defines which tasks are executed. There can be several tasks under one task.
+```
+### Acceptance testing
+```yml
+   acceptance_testing: 
+      compose_file_path:  – Defines the path for the docker-file
+      compose_file_name:  – Defines the file name of the docker-file
+      service_virtualization: Defines if service virtualization is used. If this is not defined, SV is not used.
+         mari_file_path:  – Defines the path for the mari-file
+         mari_file_names:  – Defines the names for the mari-file(s)
+      tests:  – Defines the test phases
+         go_cd_agent_props:  – Defines which agent is used
+		
+         test_services:  – Defines which services are on. Supported services are owasp_zap, selenium_grid,       service_virtualization, robot_framework, cucumber. Services which has true value, are generating tab to job results (except: seleniumGrid and SV).
+         stages:  – Defines ordered stages which are executed in this phase. 
+            stage: - Defines build unique name
+               jobs:  - Defines which jobs are executed in stage.
+		  job: - Defines jobs unique name
+   	             tasks: - Defines ordered list of tasks to execute in defined job.
+                        task:  - Defines which tasks are executed. There can be several tasks under one task. 
+			build_path:
+                        run_if_conditions: - Defines when next command is executed.
+                           passed – Command is executed if previous command was passed
+                           failed – Command is executed if previous command was failed
+                           any – Command is executed no matter what was the previous command status
+           selenium:  – Defines which version of selenium is used, which browsers are used and how many instances (scale) are generated
+	      version: 
+		  <version number>
+		  “latest”
+	      browsers:
+	         name:
+			chrome/firefox
+		 amount:
+		 version:
+			<version number>
+			“latest”
+           cron_timer:  – Schedules the job to be executed when desired.
 ```
 
 # Template
+[Andon.yml template](https://github.com/tieto-andon/andon/andon-template.yml)
 # Materials
+Demo application is available in [GitHub](https://github.com/tieto-devops-demos) (forked from [microservice](https://github.com/ewolff/microservice))
+You can fork the demo and modify it for your project own usage. Remember to update url’s accordingly.
+
 # Conginuous Delivery tools in Andon
 ## GoCD
+GoCD can be accessed from Andon host on port 8080 – configured pipelines, logs and reports (OWASP ZAP, Robot Framework and Cucumber) can be found there. More information about [GoCD](https://www.go.cd/).
+
 ## Selenium Grid
+Selenium Grid can be accessed only via maven container during test execution (http://hub:4444/wd/hub). More information about [Selenium Grid](https://github.com/SeleniumHQ/selenium/wiki/Grid2).
+Selenium Grid address is given as an argument in the Robot Framework’s Selenium2Library OpenBrowser –keyword (REMOTE_URL –variable):
+```RobotFramework
+*** Keywords ***
+Open Browser And Navigate to Main Page
+  [Documentation]
+  Set Selenium Speed  5 seconds
+  ${remote}=  Get Variable Value  ${REMOTE_URL}  None
+  Open Browser  ${URL}  ${BROWSER}  None  ${REMOTE_URL}  ${DESIRED_CAPABILITIES}  None
+  Maximize Browser Window
+```
 ## OWASP ZAP
+OWASP ZAP can be accessed from Andon host on port 8000. Its report can be found from GoCD. More information about [OWASP ZAP](https://www.owasp.org/index.php/OWASP_Zed_Attack_Proxy_Project)
+You need to run OWASP ZAP as a proxy, so e.g. using Selenium2Library in Robot Framework you have to configure the browser proxy settings in DesiredCapabilities variable in the OpenBrowser -keyword (below example is for Chrome browser): 
+```
+{"acceptSslCerts":"true","proxy":{"proxyType":"manual","httpProxy":"${robot.http_proxy_host}:${robot.http_proxy_port}"}}
+```
+[OWASP ZAP](https://github.com/pdsoftplan/zap-maven-plugin) is used through Maven plugin in the acceptance-test project. 
+
+Below is an example Maven plugin configuration for the OWASP ZAP:
+
+```Maven
+<build>
+        <plugins>
+            <plugin>
+                <groupId>br.com.softplan.security.zap</groupId>
+                <artifactId>zap-maven-plugin</artifactId>
+                <version>1.2.1-0</version>
+                <configuration>
+                    <targetUrl>${robot.frontend_url}</targetUrl>
+                    <zapPort>${robot.http_proxy_port}</zapPort>
+                    <zapHost>${robot.http_proxy_host}</zapHost>
+                    <activeScanStartingPointUrl>${robot.frontend_url}</activeScanStartingPointUrl>
+                    <shouldStartNewSession>false</shouldStartNewSession>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>selenium-analyze</id>
+                        <phase>post-integration-test</phase>
+                        <goals>
+                            <goal>analyze</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+    </plugins>
+</build>
+
+```
+
 ## CA Service Virtualization
+CA Service Virtualization can be accessed from Andon host on port 8001 and 2013. More information about [CA Service Virtualization](https://www.ca.com/us/products/ca-service-virtualization.html)
+
 ## SonarQube
+SonarQube and its reports can be accessed from Andon host on port 9000. More information about [SonarQube] (http://www.sonarqube.org/)
+
 ## Robot Framework
+More information about [Robot Framework](http://www.robotframework.org/)
+Robot Framework can be used through Maven plugin, so it is simply a maven install –task command in the andon.yml –file:
+```yml
+- job: test1-firefox
+   tasks:
+    - task: mvn clean install -Drobot.browser=firefox -Drobot.remote_url=http://hub:4444/wd/hub -Drobot.url=https://my.service.com -Drobot.tag=Portal
+    - build_path: .
+    - run_if_conditions: passed
+```
 ## Cucumber
+Cucumber-jvm can be used as test framework instead of Robot Framework. This is an option in case the team wants to develop the test automation
+with Java and still use BDD (Gherkin) style as the test case description style. The Allure-framework is used for reporting of the test results.
+
+For more information about Cucumber JVM and Allure, see:
+[https://cucumber.io/docs/reference/jvm](https://cucumber.io/docs/reference/jvm)
+[http://allure.qatools.ru/](http://allure.qatools.ru/)
+[https://github.com/allure-framework/allure-cucumberjvm](https://github.com/allure-framework/allure-cucumberjvm)
+
+Running testcases will be made with 'mvn clean install' command.  The Cucumber report (Allure report) will be generated with 'mvn site' command.
+
+Only two task-commands are needed in andon.yml:
+```yml
+tests:
+    go_cd_agent_props:
+      - java:8
+      - maven
+    test_services:
+      robot_framework: false
+      cucumber: true
+    stages:
+      - stage: AcceptanceTest
+        jobs: 
+          - job: run_tests
+            build_path: .
+            tasks:
+              - task: mvn clean install
+              - task: mvn site
+                 run_if_conditions: any
+
+```
+You need to modify your maven pom file to enable the Cucumber JVM and the Allure report, see:
+https://github.com/allure-examples/allure-cucumber-jvm-example/blob/master/junit/pom.xml
+Notice that 'allure-cucumber-jvm-adaptor' dependency contains Cucumber and Allure dependencies included already so there is no need to define them again in the pom.xml.
+After running the maven tests the **Cucumber report** tab in the GoCD contains the Allure test case report.
+Here is Cucumber BDD style test case description as an example:
+```Cucumber
+@catalog
+Feature: Catalog integration tests
+
+  Scenario: get catalog item
+    Given catalog item exists at the database
+    When i get the catalog item from rest
+    Then catalog item name should be iPod touch
+    And catalog item price should be 21.0
+```
 # Troubleshooting
 ## How to see all docker logs
+`docker-compose –f docker-compose.<version>.yml logs –f`
 ## How to see Andon Engine -log
+`docker-compose –f docker-compose.<version>.yml logs –f engine`
 ## How to stop a service
+`docker-compose –f docker-compose.<version>.yml stop <service name>`
 ## How to start a service
+`docker-compose –f docker-compose.<version>.yml start <service name>`
 ## How to set down a service
-## How to set up a service
-## How to test your agent syntax
+Used in case Andon is not responding.
+`docker-compose -f docker-compose.<version>.yml down -v --remove-orphans`
+Check which processes are up and running:
+`docker ps`
+Remove un-wanted processes:
+`docker rm –f <pid>`
+Check which networks are up and running:
+`docker network ls`
+Remove un-wanted networks:
+`docker network rm <pid>`
 
+## How to set up a service
+Used in case down-command was given.
+`docker-compose -f docker-compose.<version>.yml up –d`
+
+## How to test your agent syntax
+In case you want to test your agent syntax, login to the environment and run commands manually.
