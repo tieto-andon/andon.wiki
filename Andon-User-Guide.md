@@ -59,7 +59,7 @@ Table 2: Minimum/recommended requirements
 You can deploy Andon from Tieto DevOps Space or by contacting Andon-users for an on-site installation in slack-channel. 
 
 •	[Tieto DevOps Space Installation](http://tds.tieto.com/) <br>
-•	[On-Site installation] (https://tietodevops.slack.com)
+•	[On-Site installation] (https://andon-cd.slack.com)
 
 # Setup
 
