@@ -94,7 +94,7 @@ General is optional, common pipeline properties which are defined for whole proj
           true # pipeline is started if project code is changed 
           false # pipeline is started if any code is changed in the same repository
        pipeline_base_name: 
-          <name> # it is used in pipeline, name is fetched from pom.xml, but if it is defined here separately,
+          my_project # it is used in pipeline, name is fetched from pom.xml, but if it is defined here separately,
           this is used in pipeline.
        dependency:
           # Project (pipeline) name and its stage. Note, if project name is changed in pipeline_base_name, that 
@@ -125,27 +125,27 @@ compile:
 ### Acceptance testing
 ```yml
    acceptance_testing: 
-      compose_file_path:  – Defines the path for the docker-file
-      compose_file_name:  – Defines the file name of the docker-file
-      service_virtualization: Defines if service virtualization is used. If this is not defined, SV is not used.
-         mari_file_path:  – Defines the path for the mari-file
-         mari_file_names:  – Defines the names for the mari-file(s)
-      tests:  – Defines the test phases
-         go_cd_agent_props:  – Defines which agent is used
+      compose_file_path: # Defines the path for the docker-file
+      compose_file_name: # Defines the file name of the docker-file
+      service_virtualization: # Defines if service virtualization is used. If this is not defined, SV is not used.
+         mari_file_path: # Defines the path for the mari-file
+         mari_file_names: # Defines the names for the mari-file(s)
+      tests: # Defines the test phases
+         go_cd_agent_props: # Defines which agent is used
 		
-         test_services:  – Defines which services are on. Supported services are owasp_zap, selenium_grid,       service_virtualization, robot_framework, cucumber. Services which has true value, are generating tab to job results (except: seleniumGrid and SV).
-         stages:  – Defines ordered stages which are executed in this phase. 
-            stage: - Defines build unique name
-               jobs:  - Defines which jobs are executed in stage.
-		  job: - Defines jobs unique name
-   	             tasks: - Defines ordered list of tasks to execute in defined job.
-                        task:  - Defines which tasks are executed. There can be several tasks under one task. 
+         test_services: # Defines which services are on. Supported services are owasp_zap, selenium_grid, service_virtualization, robot_framework, cucumber. Services which has true value, are generating tab to job results (except: seleniumGrid and SV).
+         stages: # Defines ordered stages which are executed in this phase. 
+            stage: # Defines build unique name
+               jobs: # Defines which jobs are executed in stage.
+		  job: # Defines jobs unique name
+   	             tasks: # Defines ordered list of tasks to execute in defined job.
+                        task: # Defines which tasks are executed. There can be several tasks under one task. 
 			build_path:
-                        run_if_conditions: - Defines when next command is executed.
-                           passed – Command is executed if previous command was passed
-                           failed – Command is executed if previous command was failed
-                           any – Command is executed no matter what was the previous command status
-           selenium:  – Defines which version of selenium is used, which browsers are used and how many instances (scale) are generated
+                        run_if_conditions: # Defines when next command is executed.
+                           passed # Command is executed if previous command was passed
+                           failed # Command is executed if previous command was failed
+                           any # Command is executed no matter what was the previous command status
+           selenium:  # Defines which version of selenium is used, which browsers are used and how many instances (scale) are generated
 	      version: 
 		  <version number>
 		  “latest”
@@ -156,9 +156,24 @@ compile:
 		 version:
 			<version number>
 			“latest”
-           cron_timer:  – Schedules the job to be executed when desired.
+           cron_timer:  # Schedules the job to be executed when desired.
 ```
+### Integration testing
+```yml
+  integration_testing: 
+     compose_file_path: # Defines the path for the docker-file
+     compose_file_name: # Defines the file name of the docker-file
+     service_virtualization: # Defines if service virtualization is used. If this is not defined, SV is not used.
+        mari_file_path: # Defines the path for the mari-file
+        mari_file_names: # Defines the names for the mari-file(s)
+```
+### Post stage
+```yml
+   post_stage:  
+      go_cd_agent_props: # Defines in which go_cd_agent commands are executed
+      custom_cmd: # Defines which commands are executed in agent. Note, that syntax must be checked from agent.
 
+```
 # Template
 [Andon.yml template](https://github.com/tieto-andon/andon/andon-template.yml)
 # Materials
@@ -292,20 +307,20 @@ Feature: Catalog integration tests
 ## How to start a service
 `docker-compose –f docker-compose.<version>.yml start <service name>`
 ## How to set down a service
-Used in case Andon is not responding.
-`docker-compose -f docker-compose.<version>.yml down -v --remove-orphans`
-Check which processes are up and running:
-`docker ps`
-Remove un-wanted processes:
-`docker rm –f <pid>`
-Check which networks are up and running:
-`docker network ls`
-Remove un-wanted networks:
-`docker network rm <pid>`
+Used in case Andon is not responding. <br>
+`docker-compose -f docker-compose.<version>.yml down -v --remove-orphans` <br>
+Check which processes are up and running: <br>
+`docker ps` <br>
+Remove un-wanted processes: <br>
+`docker rm –f <pid>` <br>
+Check which networks are up and running: <br>
+`docker network ls` <br>
+Remove un-wanted networks: <br>
+`docker network rm <pid>` <br>
 
 ## How to set up a service
-Used in case down-command was given.
-`docker-compose -f docker-compose.<version>.yml up –d`
+Used in case down-command was given. <br>
+`docker-compose -f docker-compose.<version>.yml up –d` <br>
 
 ## How to test your agent syntax
 In case you want to test your agent syntax, login to the environment and run commands manually.
