@@ -62,42 +62,43 @@ You can deploy Andon from Tieto DevOps Space or by contacting Andon-users for an
 •	[On-Site installation] (https://tietodevops.slack.com)
 
 # Setup
+
 1. Open Andon Engine url (http://<hostname>:8151) in browser.
 
 ![Andon Engine UI](https://github.com/tieto-andon/andon/blob/master/Andon_main.png)
 
 Image 2: Andon Engine UI
 
-  * Select the version control system (GIT/SVN) your project is using.
+  • Select the version control system (GIT/SVN) your project is using.
 
-  * Fill in username/password and project url, branch and working directory. Note that you can add several urls for Andon and only https is supported. You need to fill in projects in dependency order.
+  • Fill in username/password and project url, branch and working directory. Note that you can add several urls for Andon and only https is supported. You need to fill in projects in dependency order.
 
-  * In case there are multiple projects to import and they have dependencies mentioned in andon.yml, those projects needs to imported in correct order.
+  • In case there are multiple projects to import and they have dependencies mentioned in andon.yml, those projects needs to imported in correct order.
 
-  * Select **Import**
+  • Select **Import**
 
 2. Select **Settings**
 
-  * Fill in needed Environment value name(s) and value(s). If you want value to be unseen, please select Secure check box to crypt the value.
+  • Fill in needed Environment value name(s) and value(s). If you want value to be unseen, please select Secure check box to crypt the value.
 ![Andon Engine UI Environment values](https://github.com/tieto-andon/andon/blob/master/Andon_configuration.png)
 
 Image 3: Andon Engine UI Environment values
 
-  * Select **Add** to fill in created environment value name and value.
+  • Select **Add** to fill in created environment value name and value.
 
-  * Select **SSH keys** tab to fill in SSH private key name and key. Once SSH key has been uploaded, it can be used in the scripts from directory /etc/andon/ssh_keys 
+  • Select **SSH keys** tab to fill in SSH private key name and key. Once SSH key has been uploaded, it can be used in the scripts from directory /etc/andon/ssh_keys 
 
-  * Select **GoCD tab** to change the scale of current agents or update agent version. In case one wants to have own agent, contact via Andon-slack-channel. User may install missing tools to agent on the fly.
+  • Select **GoCD tab** to change the scale of current agents or update agent version. In case one wants to have own agent, contact via Andon-slack-channel. User may install missing tools to agent on the fly.
 
 3. Select GoCD
 
-  * Pipelines are created and you can see all projects that were defined earlier. More information from [GoCD user guide](https://github.com/gocd/docs.go.cd) 
+  • Pipelines are created and you can see all projects that were defined earlier. More information from [GoCD user guide](https://github.com/gocd/docs.go.cd) 
 
 ![Example of project pipelines view in GoCD.](https://github.com/tieto-andon/andon/blob/master/gocd.png)
 
 Image 4: Example of project pipelines view in GoCD.
 
-  * Each projects can be explored by selecting links inside of the project block.
+  • Each projects can be explored by selecting links inside of the project block.
 
 ![Example of the project pipeline in GoCD](https://github.com/tieto-andon/andon/blob/master/catalog_master.png)
 
