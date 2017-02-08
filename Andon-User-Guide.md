@@ -27,26 +27,88 @@ To fully utilize Andon possibilities like create test environments on Andon host
 If you use CA Service Virtualization (SV) you need to have an SV MARI file of your recordings added to the SCM project tree where you want to use them. The instructions for recording existing interfaces are in the SV User Guide (https://docops.ca.com/devtest-solutions/8-0/en/using/using-ca-service-virtualization)
 
 ## List of supported compiling environments
-||Build automation tool and version|Docker image name|go_cd_aent_props in Andon.yml|
-|-----|---------------------------------|-----------------|-----------------------------|
-|Java 7 | maven3 | andon/andon-gocd-agent-java7-maven3 | java:7 
-|Agent   | Build automation tool and version  | Docker image name  | go_cd_aent_props in Andon.yml |
+
+| Agent   | Build automation tool and version  | Docker image name  | go_cd_aent_props in Andon.yml |
 |---|---|---|---|
-| Java 7 | maven3   |  andon/andon-gocd-agent-java7-maven3   | java:7 maven  |
-| Java 8 | maven3   |  andon/andon-gocd-agent-java8-maven3   | java:8 maven |
+| Java 7 | maven3   |  andon/andon-gocd-agent-java7-maven3   | java:7 <br> maven  |
+| Java 8 | maven3   |  andon/andon-gocd-agent-java8-maven3   | java:8 <br> maven |
 | NodeJS | npm4  | andon/andon-gocd-agent-npm4  |   |
 | NodeJS | npm5  | does not exists yet  |   |
 | NodeJS | npm4  | does not exists yet  |   |
-| Clojure | Leiningen  | andon/andon-gocd-agent-java8-clojure-leiningen  | java: 8 clojure leiningen  |
+| Clojure | Leiningen  | andon/andon-gocd-agent-java8-clojure-leiningen  | java: 8 <br> clojure <br> leiningen  |
 | Ansible | Ansible  |  andon/andon-gocd-agent-ansible | ansible |
 | Robot Framework  | Python 2.7  | andon/andon-gocd-agent-python2.7-robot  | robot_framework: true  |
 | Python  | Python 2.7  | andon/andon-gocd-agent-python2.7 | python: 2.7  |
 | Python  | Python 3.5  | andon/andon-gocd-agent-python3.5 | python: 3.5  |
 Table 1: List of supported compiling environments
+
 ## Minimum/recommended requirements
+|   | Minimum | Recommended |
+|---|---------|-------------|
+| vCPU | 2 x vCPU | 8 x vCPU |
+| Memory | 8 GB RAM | 24 GB RAM |
+| Disk | 70 GB | 500 GB |
+Table 2: Minimum/recommended requirements
+
 # Installation
+You can deploy Andon from Tieto DevOps Space or by contacting Andon-users for an on-site installation in slack-channel. 
+
+•	[Tieto DevOps Space Installation](http://tds.tieto.com/) <br>
+•	[On-Site installation] (https://tietodevops.slack.com)
+
 # Setup
+1. Open Andon Engine url (http://<hostname>:8891) in browser.
+
+a) Select the version control system (GIT/SVN) your project is using.
+
+b) Fill in username/password and project url, branch and working directory. Note that you can add several urls for Andon and only https is supported. You need to fill in projects in dependency order.
+
+c) In case there are multiple projects to import and they have dependencies mentioned in andon.yml, those projects needs to imported in correct order.
+
+d) Select **Import**
+
+2) Select **Settings**
+
+a) Fill in needed Environment value name(s) and value(s). If you want value to be unseen, please select Secure check box to crypt the value.
+
+b) Select **Add** to fill in created environment value name and value.
+
+c) Select **SSH keys** tab to fill in SSH private key name and key. Once SSH key has been uploaded, it can be used in the scripts from directory /etc/andon/ssh_keys 
+
+d) Select **GoCD tab** to change the scale of current agents or update agent version. In case one wants to have own agent, contact via Andon-slack-channel. User may install missing tools to agent on the fly.
+
+3) Select GoCD
+
+a) Pipelines are created and you can see all projects that were defined earlier. More information from [GoCD user guide](https://github.com/gocd/docs.go.cd) 
+
+b) Each projects can be explored by selecting links inside of the project block.
+
 # Andon.yml parameters
+Andon.yml is configuration file for Andon.
+Every project needs to have its own andon.yml-file which should be placed in the projects in the projects root directory.
+### General
+General is optional, common pipeline properties which are defined for whole project.
+```
+    general:
+       whitelist: 	
+          true – pipeline is started if project code is changed 
+          false – pipeline is started if any code is changed in the same repository
+       pipeline_base_name: 
+          <name> - it is used in pipeline, name is fetched from pom.xml, but if it is defined here separately,
+          this is used in pipeline.
+       dependency:
+          Project (pipeline) name and its stage. Note, if project name is changed in pipeline_base_name, that 
+          will be used.
+```
+### Pre-stage
+Pre-stage is optional and is executed before any other stages. This may be useful when deploying test environments somewhere else or resetting test data on test databases.
+```
+    pre_stage:  
+	    go_cd_agent_props:  - defines in which go_cd_agent commands are executed
+            custom_cmd:  - defines which commands are executed in agent. 
+
+```
+
 # Template
 # Materials
 # Conginuous Delivery tools in Andon
