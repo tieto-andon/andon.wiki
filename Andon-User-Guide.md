@@ -115,11 +115,9 @@ General is optional, common pipeline properties which are defined for whole proj
         true # pipeline is started if project code is changed 
         false # pipeline is started if any code is changed in the same repository
       pipeline_base_name: 
-        my_project # it is used in pipeline, name is fetched from pom.xml, but if it is defined here separately,
-        this is used in pipeline.
+        my_project # it is used in pipeline, name is fetched from pom.xml, but if it is defined here separately, this is used in pipeline.
       dependency:
-        # Project (pipeline) name and its stage. Note, if project name is changed in pipeline_base_name, that 
-        will be used.
+        # Project (pipeline) name and its stage. Note, if project name is changed in pipeline_base_name, that will be used.
 ```
 ### Pre-stage
 Pre-stage is optional and is executed before any other stages. This may be useful when deploying test environments somewhere else or resetting test data on test databases.
