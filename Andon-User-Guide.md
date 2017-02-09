@@ -7,20 +7,20 @@ Image 1 is an overview of how the system works. There is also possibility to run
 Image1: Andon Overview
 
 # Abbreviations
-CD	Continuous Delivery
-E2E	End to End
-SVN	Subversion, version control system
-GIT	Version control system
-GitHub 	Version control system and internet hosting service
-SCM	Software Configuration Management
-SV	Service Virtualization
+* CD	Continuous Delivery
+* E2E	End to End
+* SVN	Subversion, version control system
+* GIT	Version control system
+* GitHub 	Version control system and internet hosting service
+* SCM	Software Configuration Management
+* SV	Service Virtualization
 
 # Prerequisites for Andon
 ## Environment requirements
-Ubuntu 16.04 <br>
-CentOS 7 <br>
-Docker 1.13 <br>
-Docker Compose 1.10 <br>
+* Ubuntu 16.04 <br>
+* CentOS 7 <br>
+* Docker 1.13 <br>
+* Docker Compose 1.10 <br>
 
 ## SW Project requirements
 Minimum requirement for your project is to have something compilable in version control system. It is possible to install the build and test tools on fly to the environments and there are a couple of predefined supported compiling environments available (Table 1). Then you add a minimum andon.yml file to your root folder in your version control system. Basically one andon.yml file defines one pipeline in your whole continuous delivey pipeline.
@@ -111,22 +111,22 @@ Every project needs to have its own andon.yml-file which should be placed in the
 General is optional, common pipeline properties which are defined for whole project.
 ```yml
     general:
-       whitelist: 	
-          true # pipeline is started if project code is changed 
-          false # pipeline is started if any code is changed in the same repository
-       pipeline_base_name: 
-          my_project # it is used in pipeline, name is fetched from pom.xml, but if it is defined here separately,
-          this is used in pipeline.
-       dependency:
-          # Project (pipeline) name and its stage. Note, if project name is changed in pipeline_base_name, that 
-          will be used.
+      whitelist: 	
+        true # pipeline is started if project code is changed 
+        false # pipeline is started if any code is changed in the same repository
+      pipeline_base_name: 
+        my_project # it is used in pipeline, name is fetched from pom.xml, but if it is defined here separately,
+        this is used in pipeline.
+      dependency:
+        # Project (pipeline) name and its stage. Note, if project name is changed in pipeline_base_name, that 
+        will be used.
 ```
 ### Pre-stage
 Pre-stage is optional and is executed before any other stages. This may be useful when deploying test environments somewhere else or resetting test data on test databases.
 ```yml
-    pre_stage:  
-	    go_cd_agent_props:  # defines in which go_cd_agent commands are executed
-            custom_cmd:  # defines which commands are executed in agent. 
+    pre_stage:
+      go_cd_agent_props:  # defines in which go_cd_agent commands are executed
+      custom_cmd:  # defines which commands are executed in agent. 
 
 ```
 ### Compile
@@ -134,38 +134,38 @@ Pre-stage is optional and is executed before any other stages. This may be usefu
 compile: 
    go_cd_agent_props:  # defines in which go_cd_agent commands are executed
    sonarqube: 
-      true # Defines that SonarQube is used.
-      false # Defines that SonarQube is not used.
+    true # Defines that SonarQube is used.
+    false # Defines that SonarQube is not used.
    stages:  # Defines ordered stages which are executed in compile-phase.
-      stage: # Defines build unique name
-         jobs: # Defines which jobs are executed in stage.
-	   job: # Defines jobs unique name
-   	      tasks: # Defines ordered list of tasks to execute in defined job.
-                task: # Defines which tasks are executed. There can be several tasks under one task.
+    stage: # Defines build unique name
+      jobs: # Defines which jobs are executed in stage.
+	job: # Defines jobs unique name
+   	tasks: # Defines ordered list of tasks to execute in defined job.
+          task: # Defines which tasks are executed. There can be several tasks under one task.
 ```
 ### Acceptance testing
 ```yml
    acceptance_testing: 
-      compose_file_path: # Defines the path for the docker-file
-      compose_file_name: # Defines the file name of the docker-file
-      service_virtualization: # Defines if service virtualization is used. If this is not defined, SV is not used.
-         mari_file_path: # Defines the path for the mari-file
-         mari_file_names: # Defines the names for the mari-file(s)
-      tests: # Defines the test phases
-         go_cd_agent_props: # Defines which agent is used
+     compose_file_path: # Defines the path for the docker-file
+     compose_file_name: # Defines the file name of the docker-file
+     service_virtualization: # Defines if service virtualization is used. If this is not defined, SV is not used.
+       mari_file_path: # Defines the path for the mari-file
+       mari_file_names: # Defines the names for the mari-file(s)
+     tests: # Defines the test phases
+       go_cd_agent_props: # Defines which agent is used
 		
-         test_services: # Defines which services are on. Supported services are owasp_zap, selenium_grid, service_virtualization, robot_framework, cucumber. Services which has true value, are generating tab to job results (except: seleniumGrid and SV).
-         stages: # Defines ordered stages which are executed in this phase. 
-            stage: # Defines build unique name
-               jobs: # Defines which jobs are executed in stage.
-		  job: # Defines jobs unique name
-   	             tasks: # Defines ordered list of tasks to execute in defined job.
-                        task: # Defines which tasks are executed. There can be several tasks under one task. 
-			build_path:
-                        run_if_conditions: # Defines when next command is executed.
-                           passed # Command is executed if previous command was passed
-                           failed # Command is executed if previous command was failed
-                           any # Command is executed no matter what was the previous command status
+       test_services: # Defines which services are on. Supported services are owasp_zap, selenium_grid, service_virtualization, robot_framework, cucumber. Services which has true value, are generating tab to job results (except: seleniumGrid and SV).
+       stages: # Defines ordered stages which are executed in this phase. 
+         stage: # Defines build unique name
+           jobs: # Defines which jobs are executed in stage.
+	     job: # Defines jobs unique name
+   	       tasks: # Defines ordered list of tasks to execute in defined job.
+                 task: # Defines which tasks are executed. There can be several tasks under one task. 
+		 build_path:
+                 run_if_conditions: # Defines when next command is executed.
+                   passed # Command is executed if previous command was passed
+                   failed # Command is executed if previous command was failed
+                   any # Command is executed no matter what was the previous command status
            selenium:  # Defines which version of selenium is used, which browsers are used and how many instances (scale) are generated
 	      version: 
 		  <version number>
