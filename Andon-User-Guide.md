@@ -1,4 +1,4 @@
-# Andon overview 1
+# Andon overview
 Andon is a Continuous Delivery (CD) platform and boilerplate which uses Docker container based testing environments with multiple different resources and tools. To achieve this, Andon utilizes GoCD, Docker containers, Robot Framework and Service Virtualization. Also OWASP ZAP, Selenium grid, SonarQube and HP Fortify can be utilized. The main benefit is to get all of these services deployed as a part of your CD pipe as easily as possible.
 Image 1 is an overview of how the system works. There is also possibility to run tests on outside hosts if that is needed. Main point is to have all defined (code, tests, cd pipe configuration, deployment scripts) in source code which GoCD then executes when it detects a change on your SCM system. 
 
