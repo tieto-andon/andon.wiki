@@ -135,11 +135,11 @@ compile:
     true # Defines that SonarQube is used.
     false # Defines that SonarQube is not used.
    stages:  # Defines ordered stages which are executed in compile-phase.
-    stage: # Defines build unique name
+    - stage: # Defines build unique name
       jobs: # Defines which jobs are executed in stage.
-	job: # Defines jobs unique name
-   	tasks: # Defines ordered list of tasks to execute in defined job.
-          task: # Defines which tasks are executed. There can be several tasks under one task.
+        - job: # Defines jobs unique name
+   	  tasks: # Defines ordered list of tasks to execute in defined job.
+            - task: # Defines which tasks are executed. There can be several tasks under one task.
 ```
 ### Acceptance testing
 ```yml
@@ -151,46 +151,40 @@ compile:
        mari_file_names: # Defines the names for the mari-file(s)
      tests: # Defines the test phases
        go_cd_agent_props: # Defines which agent is used
-		
-       test_services: # Defines which services are on. Supported services are owasp_zap, selenium_grid, service_virtualization, robot_framework, cucumber. Services which has true value, are generating tab to job results (except: seleniumGrid and SV).
+       test_services: # Defines which services are on. Supported services are owasp_zap, selenium_grid, e_virtualization, robot_framework, cucumber. Services which has true value, are generating tab to job results (except: seleniumGrid and SV).
        stages: # Defines ordered stages which are executed in this phase. 
-         stage: # Defines build unique name
+         - stage: # Defines build unique name
            jobs: # Defines which jobs are executed in stage.
-	     job: # Defines jobs unique name
+	     - job: # Defines jobs unique name
    	       tasks: # Defines ordered list of tasks to execute in defined job.
-                 task: # Defines which tasks are executed. There can be several tasks under one task. 
-		 build_path:
-                 run_if_conditions: # Defines when next command is executed.
-                   passed # Command is executed if previous command was passed
-                   failed # Command is executed if previous command was failed
-                   any # Command is executed no matter what was the previous command status
-           selenium:  # Defines which version of selenium is used, which browsers are used and how many instances (scale) are generated
-	      version: 
-		  <version number>
-		  “latest”
-	      browsers:
-	         name:
-			chrome/firefox
-		 amount:
-		 version:
-			<version number>
-			“latest”
-           cron_timer:  # Schedules the job to be executed when desired.
+                 - task: # Defines which tasks are executed. There can be several tasks under one task. 
+		   build_path:
+                   run_if_conditions: # Defines when next command is executed.
+                     passed # Command is executed if previous command was passed
+                     failed # Command is executed if previous command was failed
+                     any # Command is executed no matter what was the previous command status
+     selenium:  # Defines which version of selenium is used, which browsers are used and how many instances (scale) are generated
+       version: <version number> “latest”
+         browsers:
+	   - name: chrome/firefox
+	     amount:
+	     version: <version number> “latest”
+     cron_timer:  # Schedules the job to be executed when desired.
 ```
 ### Integration testing
 ```yml
   integration_testing: 
-     compose_file_path: # Defines the path for the docker-file
-     compose_file_name: # Defines the file name of the docker-file
-     service_virtualization: # Defines if service virtualization is used. If this is not defined, SV is not used.
-        mari_file_path: # Defines the path for the mari-file
-        mari_file_names: # Defines the names for the mari-file(s)
+    compose_file_path: # Defines the path for the docker-file
+    compose_file_name: # Defines the file name of the docker-file
+    service_virtualization: # Defines if service virtualization is used. If this is not defined, SV is not used.
+      mari_file_path: # Defines the path for the mari-file
+      mari_file_names: # Defines the names for the mari-file(s)
 ```
 ### Post stage
 ```yml
    post_stage:  
-      go_cd_agent_props: # Defines in which go_cd_agent commands are executed
-      custom_cmd: # Defines which commands are executed in agent. Note, that syntax must be checked from agent.
+     go_cd_agent_props: # Defines in which go_cd_agent commands are executed
+     custom_cmd: # Defines which commands are executed in agent. Note, that syntax must be checked from agent.
 
 ```
 # Template
@@ -265,10 +259,10 @@ More information about [Robot Framework](http://www.robotframework.org/)
 Robot Framework can be used through Maven plugin, so it is simply a maven install –task command in the andon.yml –file:
 ```yml
 - job: test1-firefox
-   tasks:
+  tasks:
     - task: mvn clean install -Drobot.browser=firefox -Drobot.remote_url=http://hub:4444/wd/hub -Drobot.url=https://my.service.com -Drobot.tag=Portal
-    - build_path: .
-    - run_if_conditions: passed
+      build_path: .
+      run_if_conditions: passed
 ```
 ## Cucumber
 Cucumber-jvm can be used as test framework instead of Robot Framework. This is an option in case the team wants to develop the test automation
@@ -284,21 +278,21 @@ Running testcases will be made with 'mvn clean install' command.  The Cucumber r
 Only two task-commands are needed in andon.yml:
 ```yml
 tests:
-    go_cd_agent_props:
-      - java:8
-      - maven
-    test_services:
-      robot_framework: false
-      cucumber: true
-    stages:
-      - stage: AcceptanceTest
-        jobs: 
-          - job: run_tests
-            build_path: .
-            tasks:
-              - task: mvn clean install
-              - task: mvn site
-                 run_if_conditions: any
+  go_cd_agent_props:
+    - java:8
+    - maven
+  test_services:
+    robot_framework: false
+    cucumber: true
+  stages:
+    - stage: AcceptanceTest
+      jobs: 
+        - job: run_tests
+          tasks:
+            - task: mvn clean install
+            - task: mvn site
+              run_if_conditions: any
+              build_path: .
 
 ```
 You need to modify your maven pom file to enable the Cucumber JVM and the Allure report, see:
