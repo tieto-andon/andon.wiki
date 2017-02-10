@@ -2,7 +2,7 @@
 Andon is a Continuous Delivery (CD) platform and boilerplate which uses Docker container based testing environments with multiple different resources and tools. To achieve this, Andon utilizes GoCD, Docker containers, Robot Framework and Service Virtualization. Also OWASP ZAP, Selenium grid, SonarQube and HP Fortify can be utilized. The main benefit is to get all of these services deployed as a part of your CD pipe as easily as possible.
 Image 1 is an overview of how the system works. There is also possibility to run tests on outside hosts if that is needed. Main point is to have all defined (code, tests, cd pipe configuration, deployment scripts) in source code which GoCD then executes when it detects a change on your SCM system. 
 
-![Andon Overview](https://github.com/tieto-andon/andon/blob/master/andon_overview.png)
+![Andon Overview](https://github.com/tieto-andon/andon/blob/master/pics/andon_overview.png)
 
 Image1: Andon Overview
 
@@ -65,7 +65,7 @@ You can deploy Andon from Tieto DevOps Space or by contacting Andon-users for an
 
 1. Open Andon Engine url (http://<hostname>:8151) in browser.
 
-![Andon Engine UI](https://github.com/tieto-andon/andon/blob/master/Andon_main.png)
+![Andon Engine UI](https://github.com/tieto-andon/andon/blob/master/pics/Andon_main.png)
 
 Image 2: Andon Engine UI
 
@@ -80,7 +80,7 @@ Image 2: Andon Engine UI
 2. Select **Settings**
 
   • Fill in needed Environment value name(s) and value(s). If you want value to be unseen, please select Secure check box to crypt the value.
-![Andon Engine UI Environment values](https://github.com/tieto-andon/andon/blob/master/Andon_configuration.png)
+![Andon Engine UI Environment values](https://github.com/tieto-andon/andon/blob/master/pics/Andon_configuration.png)
 
 Image 3: Andon Engine UI Environment values
 
@@ -94,13 +94,13 @@ Image 3: Andon Engine UI Environment values
 
   • Pipelines are created and you can see all projects that were defined earlier. More information from [GoCD user guide](https://github.com/gocd/docs.go.cd) 
 
-![Example of project pipelines view in GoCD.](https://github.com/tieto-andon/andon/blob/master/gocd.png)
+![Example of project pipelines view in GoCD.](https://github.com/tieto-andon/andon/blob/master/pics/gocd.png)
 
 Image 4: Example of project pipelines view in GoCD.
 
   • Each projects can be explored by selecting links inside of the project block.
 
-![Example of the project pipeline in GoCD](https://github.com/tieto-andon/andon/blob/master/catalog_master.png)
+![Example of the project pipeline in GoCD](https://github.com/tieto-andon/andon/blob/master/pics/catalog_master.png)
 
 Image 5: Example of the project pipeline in GoCD.
 
