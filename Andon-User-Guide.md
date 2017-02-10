@@ -164,11 +164,10 @@ compile:
                      failed # Command is executed if previous command was failed
                      any # Command is executed no matter what was the previous command status
      selenium:  # Defines which version of selenium is used, which browsers are used and how many instances (scale) are generated
-       version: <version number> “latest”
+       version: "<version number>" / “latest”
          browsers:
 	   - name: chrome/firefox
-	     amount:
-	     version: <version number> “latest”
+	     amount: 
      cron_timer:  # Schedules the job to be executed when desired.
 ```
 ### Integration testing
