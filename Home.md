@@ -1,4 +1,6 @@
-# Andon overview
+# Andon User Guide
+
+## Andon overview
 Andon is a Continuous Delivery (CD) platform and boilerplate which uses Docker container based testing environments with multiple different resources and tools. To achieve this, Andon utilizes GoCD, Docker containers, Robot Framework and Service Virtualization. Also OWASP ZAP, Selenium grid, SonarQube and HP Fortify can be utilized. The main benefit is to get all of these services deployed as a part of your CD pipe as easily as possible.
 Image 1 is an overview of how the system works. There is also possibility to run tests on outside hosts if that is needed. Main point is to have all defined (code, tests, cd pipe configuration, deployment scripts) in source code which GoCD then executes when it detects a change on your SCM system. 
 
@@ -6,7 +8,7 @@ Image 1 is an overview of how the system works. There is also possibility to run
 
 Image1: Andon Overview
 
-# Abbreviations
+## Abbreviations
 * CD	Continuous Delivery
 * E2E	End to End
 * SVN	Subversion, version control system
@@ -15,21 +17,21 @@ Image1: Andon Overview
 * SCM	Software Configuration Management
 * SV	Service Virtualization
 
-# Prerequisites for Andon
-## Environment requirements
+## Prerequisites for Andon
+### Environment requirements
 * Ubuntu 16.04 <br>
 * CentOS 7 <br>
 * Docker 1.13 <br>
 * Docker Compose 1.10 <br>
 
-## SW Project requirements
+### SW Project requirements
 Minimum requirement for your project is to have something compilable in version control system. It is possible to install the build and test tools on fly to the environments and there are a couple of predefined supported compiling environments available (Table 1). Then you add a minimum andon.yml file to your root folder in your version control system. Basically one andon.yml file defines one pipeline in your whole continuous delivey pipeline.
 
 To fully utilize Andon possibilities like create test environments on Andon host you need to have Docker image and Docker Compose files created for the components. Andon.yml files can be defined for integration and E2E acceptance testing. These files need to be located in your project's SCM source code tree. Please review Andon demo application for examples. Project is using either GIT or SVN as a version control system.
 
 If you use CA Service Virtualization (SV) you need to have an SV MARI file of your recordings added to the SCM project tree where you want to use them. The instructions for recording existing interfaces are in the SV User Guide (https://docops.ca.com/devtest-solutions/8-0/en/using/using-ca-service-virtualization)
 
-## List of supported compiling environments
+### List of supported compiling environments
 
 | Agent   | Build automation tool and version  | Docker image name  | go_cd_aent_props in Andon.yml |
 |---|---|---|---|
@@ -46,7 +48,7 @@ If you use CA Service Virtualization (SV) you need to have an SV MARI file of yo
 
 Table 1: List of supported compiling environments
 
-## Minimum/recommended requirements
+### Minimum/recommended requirements
 |   | Minimum | Recommended |
 |---|---------|-------------|
 | vCPU | 2 x vCPU | 8 x vCPU |
@@ -55,13 +57,13 @@ Table 1: List of supported compiling environments
 
 Table 2: Minimum/recommended requirements
 
-# Installation
+## Installation
 You can deploy Andon from Tieto DevOps Space or by contacting Andon-users for an on-site installation in slack-channel. 
 
 •	[Tieto DevOps Space Installation](http://tds.tieto.com/) <br>
 •	[On-Site installation] (https://andon-cd.slack.com/shared_invite/MTM5MzI3NDI2NTAzLTE0ODY1NTg4ODAtYTM3NDJjZDY0Nw)
 
-# Setup
+## Setup
 
 1. Open Andon Engine url (http://<hostname>:8151) in browser.
 
@@ -104,7 +106,7 @@ Image 4: Example of project pipelines view in GoCD.
 
 Image 5: Example of the project pipeline in GoCD.
 
-# Andon.yml parameters
+## Andon.yml parameters
 Andon.yml is configuration file for Andon.
 Every project needs to have its own andon.yml-file which should be placed in the projects in the projects root directory.
 ### General
@@ -186,17 +188,17 @@ compile:
      custom_cmd: # Defines which commands are executed in agent. Note, that syntax must be checked from agent.
 
 ```
-# Template
+## Template
 [Andon.yml template](https://github.com/tieto-andon/andon/andon-template.yml)
-# Materials
+## Materials
 Demo application is available in [GitHub](https://github.com/tieto-devops-demos) (forked from [microservice](https://github.com/ewolff/microservice))
 You can fork the demo and modify it for your project own usage. Remember to update url’s accordingly.
 
-# Conginuous Delivery tools in Andon
-## GoCD
+## Conginuous Delivery tools in Andon
+### GoCD
 GoCD can be accessed from Andon host on port 8080 – configured pipelines, logs and reports (OWASP ZAP, Robot Framework and Cucumber) can be found there. More information about [GoCD](https://www.go.cd/).
 
-## Selenium Grid
+### Selenium Grid
 Selenium Grid can be accessed only via maven container during test execution (http://hub:4444/wd/hub). More information about [Selenium Grid](https://github.com/SeleniumHQ/selenium/wiki/Grid2).
 Selenium Grid address is given as an argument in the Robot Framework’s Selenium2Library OpenBrowser –keyword (REMOTE_URL –variable):
 ```RobotFramework
@@ -208,7 +210,7 @@ Open Browser And Navigate to Main Page
   Open Browser  ${URL}  ${BROWSER}  None  ${REMOTE_URL}  ${DESIRED_CAPABILITIES}  None
   Maximize Browser Window
 ```
-## OWASP ZAP
+### OWASP ZAP
 OWASP ZAP can be accessed from Andon host on port 8000. Its report can be found from GoCD. More information about [OWASP ZAP](https://www.owasp.org/index.php/OWASP_Zed_Attack_Proxy_Project)
 You need to run OWASP ZAP as a proxy, so e.g. using Selenium2Library in Robot Framework you have to configure the browser proxy settings in DesiredCapabilities variable in the OpenBrowser -keyword (below example is for Chrome browser): 
 ```
@@ -247,13 +249,13 @@ Below is an example Maven plugin configuration for the OWASP ZAP:
 
 ```
 
-## CA Service Virtualization
+### CA Service Virtualization
 CA Service Virtualization can be accessed from Andon host on port 8001 and 2013. More information about [CA Service Virtualization](https://www.ca.com/us/products/ca-service-virtualization.html)
 
-## SonarQube
+### SonarQube
 SonarQube and its reports can be accessed from Andon host on port 9000. More information about [SonarQube] (http://www.sonarqube.org/)
 
-## Robot Framework
+### Robot Framework
 More information about [Robot Framework](http://www.robotframework.org/)
 Robot Framework can be used through Maven plugin, so it is simply a maven install –task command in the andon.yml –file:
 ```yml
@@ -263,7 +265,7 @@ Robot Framework can be used through Maven plugin, so it is simply a maven instal
       build_path: .
       run_if_conditions: passed
 ```
-## Cucumber
+### Cucumber
 Cucumber-jvm can be used as test framework instead of Robot Framework. This is an option in case the team wants to develop the test automation
 with Java and still use BDD (Gherkin) style as the test case description style. The Allure-framework is used for reporting of the test results.
 
@@ -309,16 +311,16 @@ Feature: Catalog integration tests
     Then catalog item name should be iPod touch
     And catalog item price should be 21.0
 ```
-# Troubleshooting
-## How to see all docker logs
+## Troubleshooting
+### How to see all docker logs
 `docker-compose –f docker-compose.<version>.yml logs –f`
-## How to see Andon Engine -log
+### How to see Andon Engine -log
 `docker-compose –f docker-compose.<version>.yml logs –f engine`
-## How to stop a service
+### How to stop a service
 `docker-compose –f docker-compose.<version>.yml stop <service name>`
-## How to start a service
+### How to start a service
 `docker-compose –f docker-compose.<version>.yml start <service name>`
-## How to set down a service
+### How to set down a service
 Used in case Andon is not responding. <br>
 `docker-compose -f docker-compose.<version>.yml down -v --remove-orphans` <br>
 Check which processes are up and running: <br>
@@ -330,9 +332,9 @@ Check which networks are up and running: <br>
 Remove un-wanted networks: <br>
 `docker network rm <pid>` <br>
 
-## How to set up a service
+### How to set up a service
 Used in case down-command was given. <br>
 `docker-compose -f docker-compose.<version>.yml up –d` <br>
 
-## How to test your agent syntax
+### How to test your agent syntax
 In case you want to test your agent syntax, login to the environment and run commands manually.
