@@ -33,13 +33,13 @@ If you use CA Service Virtualization (SV) you need to have an SV MARI file of yo
 
 ### List of supported compiling environments
 
-| Agent   | Build automation tool and version  | Docker image name  | go_cd_aent_props in Andon.yml |
+| Agent   | Build automation tool and version  | Docker image name  | go_cd_agent_props in Andon.yml |
 |---|---|---|---|
 | Java 7 | maven3   |  andon/andon-gocd-agent-java7-maven3   | java:7 <br> maven  |
 | Java 8 | maven3   |  andon/andon-gocd-agent-java8-maven3   | java:8 <br> maven |
-| NodeJS | npm4  | andon/andon-gocd-agent-npm4  |   |
-| NodeJS | npm5  | does not exists yet  |   |
-| NodeJS | npm4  | does not exists yet  |   |
+| NodeJS | node4  | andon/andon-gocd-agent-npm4  |   |
+| NodeJS | node5  | does not exists yet  |   |
+| NodeJS | node6  | does not exists yet  |   |
 | Clojure | Leiningen  | andon/andon-gocd-agent-java8-clojure-leiningen  | java: 8 <br> clojure <br> leiningen  |
 | Ansible | Ansible  |  andon/andon-gocd-agent-ansible | ansible |
 | Robot Framework  | Python 2.7  | andon/andon-gocd-agent-python2.7-robot  | robot_framework: true  |
