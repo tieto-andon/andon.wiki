@@ -194,7 +194,7 @@ compile:
 Demo application is available in [GitHub](https://github.com/tieto-devops-demos) (forked from [microservice](https://github.com/ewolff/microservice))
 You can fork the demo and modify it for your project own usage. Remember to update url’s accordingly.
 
-## Conginuous Delivery tools in Andon
+## Continuous Delivery tools in Andon
 ### GoCD
 GoCD can be accessed from Andon host on port 8080 – configured pipelines, logs and reports (OWASP ZAP, Robot Framework and Cucumber) can be found there. More information about [GoCD](https://www.go.cd/).
 
