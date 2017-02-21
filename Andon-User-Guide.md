@@ -65,7 +65,7 @@ You can deploy Andon from Tieto DevOps Space or by contacting Andon-users for an
 
 ## Setup
 
-1. Open Andon Engine url (http://<hostname>:8151) in browser.
+1. Open Andon Engine url (http://\<hostname\>) in browser.
 
   ![Andon Engine UI](https://github.com/tieto-andon/andon/blob/master/pics/Andon_main.png)
 
