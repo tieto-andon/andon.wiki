@@ -35,11 +35,11 @@ If you use CA Service Virtualization (SV) you need to have an SV MARI file of yo
 
 | Agent   | Build automation tool and version  | Docker image name  | go_cd_agent_props in Andon.yml |
 |---|---|---|---|
-| Java 7 | maven3   |  andon/andon-gocd-agent-java7-maven3   | java:7 <br> maven  |
-| Java 8 | maven3   |  andon/andon-gocd-agent-java8-maven3   | java:8 <br> maven |
-| NodeJS | node4  | andon/andon-gocd-agent-npm4  |   |
-| NodeJS | node5  | does not exists yet  |   |
-| NodeJS | node6  | does not exists yet  |   |
+| Java 7 | maven3  |  andon/andon-gocd-agent-java7-maven3   | java:7 <br> maven  |
+| Java 8 | maven3  |  andon/andon-gocd-agent-java8-maven3   | java:8 <br> maven |
+| NodeJS 4 | npm4 | andon/andon-gocd-agent-node4  | node:4 <br> npm:4 |
+| NodeJS 5 | npm4 | andon/andon-gocd-agent-node5  | node:5 <br> npm:4 |
+| NodeJS 6 | npm4 | andon/andon-gocd-agent-node6  | node:6 <br> npm:4 |
 | Clojure | Leiningen  | andon/andon-gocd-agent-java8-clojure-leiningen  | java: 8 <br> clojure <br> leiningen  |
 | Ansible | Ansible  |  andon/andon-gocd-agent-ansible | ansible |
 | Robot Framework  | Python 2.7  | andon/andon-gocd-agent-python2.7-robot  | robot_framework: true  |
