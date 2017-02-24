@@ -29,7 +29,7 @@ Minimum requirement for your project is to have something compilable in version 
 
 To fully utilize Andon possibilities like create test environments on Andon host you need to have Docker image and Docker Compose files created for the components. Andon.yml files can be defined for integration and E2E acceptance testing. These files need to be located in your project's SCM source code tree. Please review Andon demo application for examples. Project is using either GIT or SVN as a version control system.
 
-If you use CA Service Virtualization (SV) you need to have an SV MARI file of your recordings added to the SCM project tree where you want to use them. The instructions for recording existing interfaces are in the SV User Guide (https://docops.ca.com/devtest-solutions/8-0/en/using/using-ca-service-virtualization)
+If you use CA Service Virtualization (SV) you need to have an SV MARI file of your recordings added to the SCM project tree where you want to use them. The instructions for recording existing interfaces are in the [SV User Guide.] (https://docops.ca.com/devtest-solutions/8-0/en/using/using-ca-service-virtualization)
 
 ### List of supported compiling environments
 
@@ -90,7 +90,11 @@ You can deploy Andon from Tieto DevOps Space or by contacting Andon-users for an
 
   - Select **SSH keys** tab to fill in SSH private key name and key. Once SSH key has been uploaded, it can be used in the scripts from directory /etc/andon/ssh_keys 
 
-  - Select **GoCD tab** to change the scale of current agents or update agent version. In case one wants to have own agent, contact via Andon-slack-channel. User may install missing tools to agent on the fly.
+  ![GoCD credentials and Agent versions](https://github.com/tieto-andon/andon/blob/master/pics/Andon_GoCD.png)
+
+  Image 4: GoCD credentials and Agent versions
+
+  - Select **GoCD tab** to fill in GoCD credentials, change the scale of current agents or update agent version. In case one wants to have own agent, contact via Andon-CD-slack-channel. User may install missing tools to agent on the fly.
 
 3. Select GoCD
 
@@ -98,13 +102,13 @@ You can deploy Andon from Tieto DevOps Space or by contacting Andon-users for an
 
   ![Example of project pipelines view in GoCD.](https://github.com/tieto-andon/andon/blob/master/pics/gocd.png)
 
-  Image 4: Example of project pipelines view in GoCD.
+  Image 5: Example of project pipelines view in GoCD.
 
   - Each projects can be explored by selecting links inside of the project block.
 
   ![Example of the project pipeline in GoCD](https://github.com/tieto-andon/andon/blob/master/pics/catalog_master.png)
 
-  Image 5: Example of the project pipeline in GoCD.
+  Image 6: Example of the project pipeline in GoCD.
 
 ## Andon.yml parameters
 Andon.yml is configuration file for Andon.
