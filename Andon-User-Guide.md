@@ -116,81 +116,88 @@ Every project needs to have its own andon.yml-file which should be placed in the
 ### General
 General is optional, common pipeline properties which are defined for whole project.
 ```yml
-    general:
-      whitelist: 	
-        true # pipeline is started if project code is changed 
-        false # pipeline is started if any code is changed in the same repository
-      pipeline_base_name: 
-        my_project # it is used in pipeline, name is fetched from pom.xml, but if it is defined here separately, this is used in pipeline.
-      dependency:
-        # Project (pipeline) name and its stage. Note, if project name is changed in pipeline_base_name, that will be used.
+general:
+  whitelist: 	
+    true # pipeline is started if project code is changed 
+    false # pipeline is started if any code is changed in the same repository
+  pipeline_base_name: 
+    my_project # it is used in pipeline, name is fetched from pom.xml, but if it is defined here separately, this is used in pipeline.
+  dependency:
+    # Project (pipeline) name and its stage. Note, if project name is changed in pipeline_base_name, that will be used.
 ```
 ### Pre-stage
 Pre-stage is optional and is executed before any other stages. This may be useful when deploying test environments somewhere else or resetting test data on test databases.
 ```yml
-    pre_stage:
-      go_cd_agent_props:  # defines in which go_cd_agent commands are executed
-      custom_cmd:  # defines which commands are executed in agent. 
-
+pre_stage:
+  go_cd_agent_props:  # defines in which go_cd_agent commands are executed
+  custom_cmd:  # defines which commands are executed in agent. 
 ```
 ### Compile
 ```yml
-compile: 
-   go_cd_agent_props:  # defines in which go_cd_agent commands are executed
-   sonarqube: 
+compile:
+  go_cd_agent_props:  # defines in which go_cd_agent commands are executed
+  sonarqube: 
     true # Defines that SonarQube is used.
     false # Defines that SonarQube is not used.
-   stages:  # Defines ordered stages which are executed in compile-phase.
+  stages:  # Defines ordered stages which are executed in compile-phase.
     - stage: # Defines build unique name
       jobs: # Defines which jobs are executed in stage.
         - job: # Defines jobs unique name
-   	  tasks: # Defines ordered list of tasks to execute in defined job.
+   	      tasks: # Defines ordered list of tasks to execute in defined job.
             - task: # Defines which tasks are executed. There can be several tasks under one task.
 ```
 ### Acceptance testing
 ```yml
-   acceptance_testing: 
-     compose_file_path: # Defines the path for the docker-file
-     compose_file_name: # Defines the file name of the docker-file
-     service_virtualization: # Defines if service virtualization is used. If this is not defined, SV is not used.
-       mari_file_path: # Defines the path for the mari-file
-       mari_file_names: # Defines the names for the mari-file(s)
-     tests: # Defines the test phases
-       go_cd_agent_props: # Defines which agent is used
-       test_services: # Defines which services are on. Supported services are owasp_zap, selenium_grid, e_virtualization, robot_framework, cucumber. Services which has true value, are generating tab to job results (except: seleniumGrid and SV).
-       stages: # Defines ordered stages which are executed in this phase. 
-         - stage: # Defines build unique name
-           jobs: # Defines which jobs are executed in stage.
-	     - job: # Defines jobs unique name
-   	       tasks: # Defines ordered list of tasks to execute in defined job.
-                 - task: # Defines which tasks are executed. There can be several tasks under one task. 
-		   build_path:
-                   run_if_conditions: # Defines when next command is executed.
-                     passed # Command is executed if previous command was passed
-                     failed # Command is executed if previous command was failed
-                     any # Command is executed no matter what was the previous command status
-     selenium:  # Defines which version of selenium is used, which browsers are used and how many instances (scale) are generated
-       version: "<version number>" / “latest”
-         browsers:
-	   - name: chrome/firefox
-	     amount: 
-     cron_timer:  # Schedules the job to be executed when desired.
+acceptance_testing: 
+  compose_file_path: # Defines the path for the docker-file
+  compose_file_name: # Defines the file name of the docker-file
+  service_virtualization: # Defines if service virtualization is used. If this is not defined, SV is not used.
+    mari_file_path: # Defines the path for the mari-file
+    mari_file_names: # Defines the names for the mari-file(s)
+  tests: # Defines the test phases
+    go_cd_agent_props: # Defines which agent is used
+    test_services: # Defines which services are on. Supported services are service_virtualization, robot_framework, cucumber. Services which has true value, are generating tab to job results (except: SV).
+    stages: # Defines ordered stages which are executed in this phase. 
+      - stage: # Defines build unique name
+        jobs: # Defines which jobs are executed in stage.
+	      - job: # Defines jobs unique name
+            tasks: # Defines ordered list of tasks to execute in defined job.
+              - task: # Defines which tasks are executed. There can be several tasks under one task. 
+			    build_path:
+                run_if_conditions: # Defines when next command is executed.
+                  passed # Command is executed if previous command was passed
+                  failed # Command is executed if previous command was failed
+                  any # Command is executed no matter what was the previous command status
+            browser_stack:
+              true # Defines that Browser Stack is in use
+              false # Defines that Browser Stack is not in use
+            owasp_zap:
+              true # Defines that owasp_zap is in use
+              false # Defines that owasp_zap is not in use
+            selenium_grid:
+              true # Defines that selenium_grid is in use
+              false # Defines that selenium_grid is not in use
+  selenium:  # Defines which version of selenium is used, which browsers are used and how many instances (scale) are generated
+    version: "<version number>" / “latest”
+    browsers:
+	  - name: chrome/firefox
+	    amount:
+  cron_timer:  # Schedules the job to be executed when desired.
 ```
 ### Integration testing
 ```yml
-  integration_testing: 
-    compose_file_path: # Defines the path for the docker-file
-    compose_file_name: # Defines the file name of the docker-file
-    service_virtualization: # Defines if service virtualization is used. If this is not defined, SV is not used.
-      mari_file_path: # Defines the path for the mari-file
-      mari_file_names: # Defines the names for the mari-file(s)
+integration_testing: 
+  compose_file_path: # Defines the path for the docker-file
+  compose_file_name: # Defines the file name of the docker-file
+  service_virtualization: # Defines if service virtualization is used. If this is not defined, SV is not used.
+    mari_file_path: # Defines the path for the mari-file
+    mari_file_names: # Defines the names for the mari-file(s)
 ```
 ### Post stage
 ```yml
-   post_stage:  
-     go_cd_agent_props: # Defines in which go_cd_agent commands are executed
-     custom_cmd: # Defines which commands are executed in agent. Note, that syntax must be checked from agent.
-
+post_stage:  
+  go_cd_agent_props: # Defines in which go_cd_agent commands are executed
+  custom_cmd: # Defines which commands are executed in agent. Note, that syntax must be checked from agent.
 ```
 ## Template
 [Andon.yml template](https://github.com/tieto-andon/andon/andon-template.yml)
@@ -298,7 +305,6 @@ tests:
             - task: mvn site
               run_if_conditions: any
               build_path: .
-
 ```
 You need to modify your [maven pom](https://github.com/allure-examples/allure-cucumber-jvm-example/blob/master/junit/pom.xml) file to enable the Cucumber JVM and the Allure report.
 Notice that 'allure-cucumber-jvm-adaptor' dependency contains Cucumber and Allure dependencies included already so there is no need to define them again in the pom.xml.
