@@ -135,7 +135,7 @@ pre_stage:
   custom_cmd:  # defines which commands are executed in agent. 
 ```
 ### Compile
-If no artifacts defined default artifacts are: build target/*.jar, test target/surefire-reports/*
+If no artifacts defined default artifacts are: build target/\*.jar, test target/surefire-reports/\*
 ```yml
 compile:
   go_cd_agent_props:  # defines in which go_cd_agent commands are executed
