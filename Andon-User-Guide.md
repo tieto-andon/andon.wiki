@@ -171,13 +171,13 @@ testing:
       - stage: # Defines build unique name
         jobs: # Defines which jobs are executed in stage.
 	  - job: # Defines jobs unique name
-          artifacts: #optional
-            test:
-              source: # a file or folder to publish to server (** means any path, * means any file or folder name)
-              destination: # destination directory relative to artifacts folder
-            build:
-              source: # a file or folder to publish to server (** means any path, * means any file or folder name)
-              destination: # destination directory relative to artifacts folder
+            artifacts: #optional
+              test:
+                source: # a file or folder to publish to server (** means any path, * means any file or folder name)
+                destination: # destination directory relative to artifacts folder
+              build:
+                source: # a file or folder to publish to server (** means any path, * means any file or folder name)
+                destination: # destination directory relative to artifacts folder
             tasks: # Defines ordered list of tasks to execute in defined job.
               - task: # Defines which tasks are executed. There can be several tasks under one task. 
 		build_path:
