@@ -43,7 +43,7 @@ If you use CA Service Virtualization (SV) you need to have an SV MARI file of yo
 | NodeJS 5 | npm4 | andon/andon-gocd-agent-node5  | node:5 <br> npm:4 |
 | NodeJS 6 | npm4 | andon/andon-gocd-agent-node6  | node:6 <br> npm:4 |
 | Clojure | Leiningen  | andon/andon-gocd-agent-java8-clojure-leiningen  | java: 8 <br> clojure <br> leiningen  |
-| Ansible | Ansible  |  andon/andon-gocd-agent-ansible | ansible |
+| Ansible | Ansible  |  andon/andon-gocd-agent-ansible | java:8 <br> ansible |
 | Robot Framework  | Python 2.7  | andon/andon-gocd-agent-python2.7-robot  | robot_framework: true  |
 | Python  | Python 2.7  | andon/andon-gocd-agent-python2.7 | python: 2.7  |
 | Python  | Python 3.5  | andon/andon-gocd-agent-python3.5 | python: 3.5  |
@@ -148,11 +148,11 @@ compile:
    	      tasks: # Defines ordered list of tasks to execute in defined job.
             - task: # Defines which tasks are executed. There can be several tasks under one task.
 ```
-### Acceptance testing
+### Testing
 ```yml
-acceptance_testing: 
+testing: 
   compose_file_path: # Defines the path for the docker-file
-  compose_file_name: # Defines the file name of the docker-file
+  compose_file_names: # Defines the file name of the docker-file(s)
   service_virtualization: # Defines if service virtualization is used. If this is not defined, SV is not used.
     mari_file_path: # Defines the path for the mari-file
     mari_file_names: # Defines the names for the mari-file(s)
@@ -185,15 +185,6 @@ acceptance_testing:
 	  - name: chrome/firefox
 	    amount:
   cron_timer:  # Schedules the job to be executed when desired.
-```
-### Integration testing
-```yml
-integration_testing: 
-  compose_file_path: # Defines the path for the docker-file
-  compose_file_name: # Defines the file name of the docker-file
-  service_virtualization: # Defines if service virtualization is used. If this is not defined, SV is not used.
-    mari_file_path: # Defines the path for the mari-file
-    mari_file_names: # Defines the names for the mari-file(s)
 ```
 ### Post stage
 ```yml
