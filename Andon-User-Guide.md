@@ -145,7 +145,7 @@ compile:
     - stage: # Defines build unique name
       jobs: # Defines which jobs are executed in stage.
         - job: # Defines jobs unique name
-   	      tasks: # Defines ordered list of tasks to execute in defined job.
+   	  tasks: # Defines ordered list of tasks to execute in defined job.
             - task: # Defines which tasks are executed. There can be several tasks under one task.
 ```
 ### Testing
@@ -162,10 +162,10 @@ testing:
     stages: # Defines ordered stages which are executed in this phase. 
       - stage: # Defines build unique name
         jobs: # Defines which jobs are executed in stage.
-	      - job: # Defines jobs unique name
+	  - job: # Defines jobs unique name
             tasks: # Defines ordered list of tasks to execute in defined job.
               - task: # Defines which tasks are executed. There can be several tasks under one task. 
-			    build_path:
+		build_path:
                 run_if_conditions: # Defines when next command is executed.
                   passed # Command is executed if previous command was passed
                   failed # Command is executed if previous command was failed
