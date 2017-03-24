@@ -14,8 +14,7 @@
   * [General](https://github.com/tieto-andon/andon/wiki/Andon-User-Guide#general)<br>
   * [Pre-stage](https://github.com/tieto-andon/andon/wiki/Andon-User-Guide#pre-stage)<br>
   * [Compile](https://github.com/tieto-andon/andon/wiki/Andon-User-Guide#compile)<br>
-  * [Acceptance Testing](https://github.com/tieto-andon/andon/wiki/Andon-User-Guide#acceptance-testing)<br>
-  * [Integration Testing](https://github.com/tieto-andon/andon/wiki/Andon-User-Guide#integration-testing)<br>
+  * [Testing](https://github.com/tieto-andon/andon/wiki/Andon-User-Guide#testing)<br>
   * [Post-stage](https://github.com/tieto-andon/andon/wiki/Andon-User-Guide#post-stage)<br>
 * [Template](https://github.com/tieto-andon/andon/wiki/Andon-User-Guide#template)<br>
 * [Materials](https://github.com/tieto-andon/andon/wiki/Andon-User-Guide#materials)<br>
