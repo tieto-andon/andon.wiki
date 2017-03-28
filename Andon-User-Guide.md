@@ -170,7 +170,7 @@ testing:
     stages: # Defines ordered stages which are executed in this phase. 
       - stage: # Defines build unique name
         jobs: # Defines which jobs are executed in stage.
-	  - job: # Defines jobs unique name
+          - job: # Defines jobs unique name
             artifacts: #optional
               test:
                 source: # a file or folder to publish to server (** means any path, * means any file or folder name)
@@ -180,7 +180,7 @@ testing:
                 destination: # destination directory relative to artifacts folder
             tasks: # Defines ordered list of tasks to execute in defined job.
               - task: # Defines which tasks are executed. There can be several tasks under one task. 
-		build_path:
+                build_path:
                 run_if_conditions: # Defines when next command is executed.
                   passed # Command is executed if previous command was passed
                   failed # Command is executed if previous command was failed
@@ -197,8 +197,8 @@ testing:
   selenium:  # Defines which version of selenium is used, which browsers are used and how many instances (scale) are generated
     version: "<version number>" / “latest”
     browsers:
-	  - name: chrome/firefox
-	    amount:
+      - name: chrome/firefox
+        amount:
   cron_timer:  # Schedules the job to be executed when desired.
 ```
 ### Post stage
