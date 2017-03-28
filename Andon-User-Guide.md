@@ -31,7 +31,7 @@ Minimum requirement for your project is to have something compilable in version 
 
 To fully utilize Andon possibilities like create test environments on Andon host you need to have Docker image and Docker Compose files created for the components. Andon.yml files can be defined for integration and E2E acceptance testing. These files need to be located in your project's SCM source code tree. Please review Andon demo application for examples. Project is using either GIT or SVN as a version control system.
 
-If you use CA Service Virtualization (SV) you need to have an SV MARI file of your recordings added to the SCM project tree where you want to use them. The instructions for recording existing interfaces are in the [SV User Guide] (https://docops.ca.com/devtest-solutions/8-0/en/using/using-ca-service-virtualization).
+If you use CA Service Virtualization (SV) you need to have an SV MARI file of your recordings added to the SCM project tree where you want to use them. The instructions for recording existing interfaces are in the [SV User Guide](https://docops.ca.com/devtest-solutions/8-0/en/using/using-ca-service-virtualization).
 
 ### List of supported compiling environments
 
@@ -63,7 +63,7 @@ Table 2: Minimum/recommended requirements
 You can deploy Andon from Tieto DevOps Space or by contacting Andon-users for an on-site installation in slack-channel. 
 
 •	[Tieto DevOps Space Installation](http://tds.tieto.com/) <br>
-•	[On-Site installation] (https://andon-cd.slack.com/shared_invite/MTM5MzI3NDI2NTAzLTE0ODY1NTg4ODAtYTM3NDJjZDY0Nw)
+•	[On-Site installation](https://andon-cd.slack.com/shared_invite/MTM5MzI3NDI2NTAzLTE0ODY1NTg4ODAtYTM3NDJjZDY0Nw)
 
 ## Setup
 
@@ -272,7 +272,7 @@ Below is an example Maven plugin configuration for the OWASP ZAP:
 CA Service Virtualization can be accessed from Andon host on port 8001 and 2013. More information about [CA Service Virtualization](https://www.ca.com/us/products/ca-service-virtualization.html).
 
 ### SonarQube
-SonarQube and its reports can be accessed from Andon host on port 9000. More information about [SonarQube] (http://www.sonarqube.org/).
+SonarQube and its reports can be accessed from Andon host on port 9000. More information about [SonarQube](http://www.sonarqube.org/).
 
 ### Robot Framework
 More information about [Robot Framework](http://www.robotframework.org/).
@@ -288,7 +288,7 @@ Robot Framework can be used through Maven plugin, so it is simply a maven instal
 Cucumber-jvm can be used as test framework instead of Robot Framework. This is an option in case the team wants to develop the test automation
 with Java and still use BDD (Gherkin) style as the test case description style. The Allure-framework is used for reporting of the test results.
 
-For more information about Cucumber JVM and Allure, see:
+For more information about Cucumber JVM and Allure, see: <br>
 [https://cucumber.io/docs/reference/jvm](https://cucumber.io/docs/reference/jvm) <br>
 [http://allure.qatools.ru/](http://allure.qatools.ru/) <br>
 [https://github.com/allure-framework/allure-cucumberjvm](https://github.com/allure-framework/allure-cucumberjvm)
