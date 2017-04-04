@@ -208,7 +208,7 @@ post_stage:
   custom_cmd: # Defines which commands are executed in agent. Note, that syntax must be checked from agent.
 ```
 ## Template
-[Andon.yml template](https://github.com/tieto-andon/andon/andon-template.yml)
+[Andon.yml template](https://github.com/tieto-andon/andon/blob/master/andon-template.yml)
 ## Materials
 Demo application is available in [GitHub](https://github.com/tieto-devops-demos) (forked from [microservice](https://github.com/ewolff/microservice))
 You can fork the demo and modify it for your project own usage. Remember to update url’s accordingly.
