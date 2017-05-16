@@ -126,6 +126,7 @@ general:
     my_project # it is used in pipeline, name is fetched from pom.xml, but if it is defined here separately, this is used in pipeline.
   dependency:
     # Project (pipeline) name and its stage. Note, if project name is changed in pipeline_base_name, that will be used.
+    - Pipeline X [Stage X]
 ```
 ### Pre-stage
 Pre-stage is optional and is executed before any other stages. This may be useful when deploying test environments somewhere else or resetting test data on test databases.
@@ -200,6 +201,24 @@ testing:
       - name: chrome/firefox
         amount:
   cron_timer:  # Schedules the job to be executed when desired.
+```
+### Production
+```yml
+trigger_mode: # Defines if next job is being triggered automatically, by default automatic, define manual if want to change.
+go_cd_agent_props:  # defines in which go_cd_agent commands are executed
+stages:  # Defines ordered stages which are executed in compile-phase.
+  - stage: # Defines build unique name
+    jobs: # Defines which jobs are executed in stage.
+      - job: # Defines jobs unique name
+        artifacts: #optional
+          test:
+            source: # a file or folder to publish to server (** means any path, * means any file or folder name)
+              destination: # destination directory relative to artifacts folder
+          build:
+            source: # a file or folder to publish to server (** means any path, * means any file or folder name)
+            destination: # destination directory relative to artifacts folder
+   	tasks: # Defines ordered list of tasks to execute in defined job.
+          - task: # Defines which tasks are executed. There can be several tasks under one task
 ```
 ### Post stage
 ```yml
