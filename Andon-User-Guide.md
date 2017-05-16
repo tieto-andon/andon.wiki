@@ -204,8 +204,8 @@ testing:
 ```
 ### Production
 ```yml
-trigger_mode: # Defines if next job is being triggered automatically, by default automatic, define manual if want to change.
-go_cd_agent_props:  # defines in which go_cd_agent commands are executed
+trigger_mode: manual # Define only if next job can not be triggered automatically, by default it is automatic
+go_cd_agent_props:  # Defines in which go_cd_agent commands are executed
 stages:  # Defines ordered stages which are executed in compile-phase.
   - stage: # Defines build unique name
     jobs: # Defines which jobs are executed in stage.
