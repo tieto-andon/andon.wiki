@@ -112,11 +112,11 @@ You can deploy Andon from Tieto DevOps Space or by contacting Andon-users for an
   Image 6: Example of the project pipeline in GoCD.
 
 ## *.andon.yml parameters
-<service>.andon.yml is the configuration file for Andon, which is a fork from GoCD Elastic Plugin (https://github.com/gocd-contrib/docker-elastic-agents) and gocd-yaml-config-plugin. *Only* part we have added to the YML part is the "andon" section under *job* configuration. See example projects for example in https://github.com/tieto-devops-demos
+<service>.andon.yml is the configuration file for Andon Engine, which is a fork from GoCD Elastic Plugin (https://github.com/gocd-contrib/docker-elastic-agents) and gocd-yaml-config-plugin (https://github.com/tomzo/gocd-yaml-config-plugin). 
 
-Format YML quide for these *.andon.yml are located here https://github.com/tomzo/gocd-yaml-config-plugin   
+*Only* part we have added to the YML part is the "andon" section under *job* YML parser configuration. See example projects for example in https://github.com/tieto-devops-demos
 
-Every project needs to have its own <service>.andon.yml-file which should be placed in the projects in the projects root directory. You can have multiple *.andon.yml files in one repository. There is usually one different repo for all of the pipelines.  
+Every project needs to have its own <service>.andon.yml-file which should be placed in the projects in the projects root directory. You can have multiple *.andon.yml files in one repository. There is usually one different GIT repository for all of the pipelines.  
 
 ### General
 General is optional, common pipeline properties which are defined for whole project.
