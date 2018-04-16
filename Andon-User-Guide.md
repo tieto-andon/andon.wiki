@@ -68,7 +68,7 @@ You can deploy Andon from Tieto DevOps Space or by contacting Andon-users for an
 
 1. Open Andon Engine url (http://\<hostname\>) in browser.
 
-  ![Andon Engine UI](https://github.com/tieto-andon/andon/blob/master/pics/Andon_main.png)
+  ![Andon Engine UI](https://github.com/tieto-andon/andon/blob/master/pics/Andon_repos.png)
 
   Image 2: Andon Engine UI
 
@@ -76,18 +76,22 @@ You can deploy Andon from Tieto DevOps Space or by contacting Andon-users for an
 
   - Fill in username/password and project url in http format and branch where you have *.andon.yml files defined (See fiurther how to create those).
 
+  Image: Andon Add configuration repo
+
+  ![Andon Add Repo](https://github.com/tieto-andon/andon/blob/master/pics/Andon_add_repo.png)
+
   - Click **Add**
 
-2. Select **Settings**
+2. Select **Settings** and **Variables**
 
-  - Fill in needed Environment value name(s) and value(s). If you want value to be unseen, please select Secure check box to crypt the value.
-  ![Andon Engine UI Environment values](https://github.com/tieto-andon/andon/blob/master/pics/Andon_configuration.png)
+  - Fill in needed Environment value name(s) and value(s). If you want value to be hidden in runtime and in UI, please select Secure check box to encrypt the value.
+  ![Andon Engine UI Environment values](https://github.com/tieto-andon/andon/blob/master/pics/Andon_variables.png)
 
   Image 3: Andon Engine UI Environment values
 
   - Select **Add** to fill in created environment value name and value.
 
-  - Select **SSH keys** tab to fill in SSH private key name and key. Once SSH key has been uploaded, it can be used in the scripts from directory /etc/andon/ssh_keys 
+  - Select **SSH keys** tab to fill in SSH private key name and key. Once SSH key has been uploaded, it can be used in the scripts from directory /etc/andon/ssh_keys when running the jobs in GoCD
 
   ![GoCD credentials and Agent versions](https://github.com/tieto-andon/andon/blob/master/pics/Andon_GoCD.png)
 
