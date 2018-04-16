@@ -13,7 +13,6 @@ Image1: Andon Overview
 ## Abbreviations
 * CD	Continuous Delivery
 * E2E	End to End
-* SVN	Subversion, version control system
 * GIT	Version control system
 * GitHub 	Version control system and internet hosting service
 * SCM	Software Configuration Management
@@ -73,13 +72,11 @@ You can deploy Andon from Tieto DevOps Space or by contacting Andon-users for an
 
   Image 2: Andon Engine UI
 
-  - Select the version control system (GIT/SVN) your project is using.
+  - Add **Add Configuration Repository**
 
-  - Fill in username/password and project url, branch and working directory. Note that you can add several urls for Andon and only https is supported. You need to fill in projects in dependency order.
+  - Fill in username/password and project url in http format and branch where you have *.andon.yml files defined (See fiurther how to create those).
 
-  - In case there are multiple projects to import and they have dependencies mentioned in andon.yml, those projects needs to imported in correct order.
-
-  - Select **Import**
+  - Click **Add**
 
 2. Select **Settings**
 
