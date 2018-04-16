@@ -3,12 +3,11 @@
 # Andon User Guide
 
 ## Andon overview
-Andon is a Continuous Delivery (CD) platform and boilerplate which uses Docker container based testing environments with multiple different resources and tools. To achieve this, Andon utilizes GoCD, Docker containers, Robot Framework and Service Virtualization. Also OWASP ZAP, Selenium grid, SonarQube and HP Fortify can be utilized. The main benefit is to get all of these services deployed as a part of your CD pipe as easily as possible.
-Image 1 is an overview of how the system works. There is also possibility to run tests on outside hosts if that is needed. Main point is to have all defined (code, tests, cd pipe configuration, deployment scripts) in source code which GoCD then executes when it detects a change on your SCM system. 
+Andon is a Continuous Delivery (CD) platform and boilerplate which uses Docker container-based testing environments with multiple different resources and tools. To achieve this, Andon utilizes GoCD, Docker containers, Robot Framework and Service Virtualization. Also, OWASP ZAP, Selenium grid, SonarQube and HP Fortify can be utilized. The main benefit is to get all of these services deployed as a part of your CD pipe as easily as possible.
+Image 1 is an overview of how the system works. There is also a possibility to run tests on outside hosts if that is needed. The main point is to have all defined (code, tests, cd pipe configuration, deployment scripts) in the source code which GoCD then executes when it detects a change in your SCM system. 
 
 ![Andon Overview](https://github.com/tieto-andon/andon/blob/master/pics/andon_overview.png)
-
-Image1: Andon Overview
+Andon Architectural Overview
 
 ## Abbreviations
 * CD	Continuous Delivery
@@ -26,9 +25,9 @@ Image1: Andon Overview
 * Docker Compose 1.10 <br>
 
 ### SW Project requirements
-Minimum requirement for your project is to have something compilable in version control system. It is possible to install the build and test tools on fly to the environments and there are a couple of predefined supported compiling environments available (Table 1). Then you add a minimum andon.yml file to your root folder in your version control system. Basically one andon.yml file defines one pipeline in your whole continuous delivey pipeline.
+A minimum requirement for your project is to have something compilable in version control system. It is possible to install the build and test tools on the fly to the environments and there are a couple of predefined supported compiling environments available (Table 1). Then you add a minimum andon.yml file to your root folder in your version control system. Basically one andon.yml file defines one pipeline in your whole continuous delivery pipeline.
 
-To fully utilize Andon possibilities like create test environments on Andon host you need to have Docker image and Docker Compose files created for the components. Andon.yml files can be defined for integration and E2E acceptance testing. These files need to be located in your project's SCM source code tree. Please review Andon demo application for examples. Project is using either GIT or SVN as a version control system.
+To fully utilize Andon possibilities like create test environments on Andon host you need to have Docker image and Docker Compose files created for the components. Andon.yml files can be defined for integration and E2E acceptance testing. These files need to be located in your project's SCM source code tree. Please review Andon demo application for examples. The project must be using GIT as a version control system.
 
 If you use CA Service Virtualization (SV) you need to have an SV MARI file of your recordings added to the SCM project tree where you want to use them. The instructions for recording existing interfaces are in the [SV User Guide](https://docops.ca.com/devtest-solutions/8-0/en/using/using-ca-service-virtualization).
 
@@ -69,12 +68,11 @@ You can deploy Andon from Tieto DevOps Space or by contacting Andon-users for an
 1. Open Andon Engine url (http://\<hostname\>) in browser.
 
   ![Andon Engine UI](https://github.com/tieto-andon/andon/blob/master/pics/Andon_repos.png)
-
-  Image 2: Andon Engine UI
+  Andon Engine UI
 
   - Add **Add Configuration Repository**
 
-  - Fill in username/password and project url in http format and branch where you have *.andon.yml files defined (See fiurther how to create those).
+  - Fill in username/password and project URL in HTTP format and branch where you have *.andon.yml files defined (See further how to create those in your own software project).
 
   Image: Andon Add configuration repo
 
@@ -84,7 +82,8 @@ You can deploy Andon from Tieto DevOps Space or by contacting Andon-users for an
 
 2. Select **Settings** and **Variables**
 
-  - Fill in needed Environment value name(s) and value(s). If you want value to be hidden in runtime and in UI, please select Secure check box to encrypt the value.
+  - Fill in needed Environment value name(s) and value(s). If you want the value to be hidden in runtime and in UI, please select "Hidden" check box to encrypt the value.
+
   ![Andon Engine UI Environment values](https://github.com/tieto-andon/andon/blob/master/pics/Andon_variables.png)
 
   Image 3: Andon Engine UI Environment values
@@ -93,11 +92,10 @@ You can deploy Andon from Tieto DevOps Space or by contacting Andon-users for an
 
   - Select **SSH keys** tab to fill in SSH private key name and key. Once SSH key has been uploaded, it can be used in the scripts from directory /etc/andon/ssh_keys when running the jobs in GoCD
 
-  ![GoCD credentials and Agent versions](https://github.com/tieto-andon/andon/blob/master/pics/Andon_GoCD.png)
+  ![GoCD credentials and Agent versions](https://github.com/tieto-andon/andon/blob/master/pics/Andon_services.png)
+  Image: Andon addtional services
 
-  Image 4: GoCD credentials and Agent versions
-
-  - Select **GoCD tab** to fill in GoCD credentials, change the scale of current agents or update agent version. In case one wants to have own agent, contact via Andon-CD-slack-channel. User may install missing tools to agent on the fly.
+  - Select **Add Service** to add more 3rd party services to be accessed when running GoCD jobs. For example, there is SonarQube predefined for you to utilize usign docker-compose format. 
 
 3. Select GoCD
 
