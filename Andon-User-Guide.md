@@ -3,9 +3,9 @@
 # Andon User Guide
 
 ## Andon overview
-Andon is a Continuous Delivery (CD) platform and boilerplate which uses Docker container-based testing environments with multiple different resources and tools. To achieve this, Andon utilizes GoCD, Docker containers, Robot Framework and Service Virtualization. Also, OWASP ZAP, Selenium grid, SonarQube and HP Fortify can be utilized. The main benefit is to get all of these services deployed as a part of your CD pipe as easily as possible.
-Following image is an overview of how the system works. There is also a possibility to run tests on outside hosts if that is needed as static GoCD agents. The main point is to have all defined (code, tests, cd pipe configuration, deployment scripts) in the source code which GoCD then executes when it detects a change in your SCM system. 
-With this approach you don't need to handle the *CONTINUE THIS*
+Andon is a Continuous Delivery (CD) platform and boilerplate which uses Docker container-based testing environments with multiple different resources and tools. To achieve this, Andon utilizes GoCD, Docker containers, Robot Framewrk, tools and services, like e.g. Service Virtualization. Also, OWASP ZAP, Selenium grid, SonarQube and HP Fortify can be utilized. The main benefit is to get all of these services deployed as a part of your CD pipe as easily as possible using Continuous Delivery as a Code (CDaaC) principle. 
+Following image is an overview of how the system works. You can also utilize static GoCD agents to run static payloads on normal VMs as a part of GoCD pipeline. 
+The main point is to have all defined (code, tests, cd pipe configuration, deployment scripts) in the source code which GoCD then executes when it detects a change in your SCM system. With this approach, you can have your Continuous Delivery value stream scaling to your testing and other needs through code. 
 
 ![Andon Overview](https://github.com/tieto-andon/andon/blob/master/pics/andon_overview.png)
 Andon Architectural Overview
@@ -26,9 +26,10 @@ Andon Architectural Overview
 * Docker Compose 1.10 <br>
 
 ### SW Project requirements
-A minimum requirement for your project is to have something compilable or testable in version control system. It is possible to install the build and test tools on the fly to the environments and there are a couple of predefined supported compiling environments available (Table 1). Then you add a minimum <project_name>.andon.yml file to your root folder in your version control system. Basically one *.andon.yml file defines one pipeline in your whole continuous delivery pipeline.
+A minimum requirement for your project is to have something compilable and/or testable in version control system. It is possible to install the build and test tools on the fly to the environments and there are a couple of predefined supported compiling environments available (Table 1). Then you add a minimum <project_name>.andon.yml file to your root folder in your version control system.
 
-To fully utilize Andon possibilities, like create test environments on Andon host you need to have Docker image and Docker Compose files created for the system under test (SUT) components. *.andon.yml files can be defined for integration and E2E acceptance testing. These files need to be located in your project's SCM source code tree. Please review Andon demo application for examples (https://github.com/tieto-devops-demos). Your projects must be using GIT as a version control system.
+To fully utilize Andon possibilities, like for e.g. create test environments on Andon host you need to have Docker image and Docker Compose files created for the system under test (SUT) components. 
+*.andon.yml files can be also defined for integration and E2E acceptance testing. These files need to be located in your project's SCM source code tree. Please review Andon demo application for examples (https://github.com/tieto-devops-demos). *NOTE* Your projects must be using GIT as a version control system.
 
 If you use CA Service Virtualization (SV) you need to have an SV MARI file of your recordings added to the SCM project tree where you want to use them. The instructions for recording existing interfaces are in the [SV User Guide](https://docops.ca.com/devtest-solutions/8-0/en/using/using-ca-service-virtualization).
 
