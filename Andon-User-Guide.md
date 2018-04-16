@@ -72,6 +72,8 @@ You can deploy Andon from Tieto DevOps Space or by contacting Andon-users for an
   ![Andon Engine UI](https://github.com/tieto-andon/andon/blob/master/pics/Andon_repos.png)
   Andon Engine UI
 
+  - (FOR NOW) You need to be login to our public Docker repository to be able yo use our GoCD Elasti plugins. We are on a procudeure on open sourcing these but in the mean time please contact our Slack channel to login to our public Docker Artifactory.  
+
   - Add **Add Configuration Repository**
 
   - Fill in username/password and project URL in HTTP format and branch where you have *.andon.yml files defined (See further how to create those in your own software project).
