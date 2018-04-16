@@ -26,9 +26,9 @@ Andon Architectural Overview
 * Docker Compose 1.10 <br>
 
 ### SW Project requirements
-A minimum requirement for your project is to have something compilable in version control system. It is possible to install the build and test tools on the fly to the environments and there are a couple of predefined supported compiling environments available (Table 1). Then you add a minimum andon.yml file to your root folder in your version control system. Basically one andon.yml file defines one pipeline in your whole continuous delivery pipeline.
+A minimum requirement for your project is to have something compilable or testable in version control system. It is possible to install the build and test tools on the fly to the environments and there are a couple of predefined supported compiling environments available (Table 1). Then you add a minimum <project_name>.andon.yml file to your root folder in your version control system. Basically one *.andon.yml file defines one pipeline in your whole continuous delivery pipeline.
 
-To fully utilize Andon possibilities like create test environments on Andon host you need to have Docker image and Docker Compose files created for the components. Andon.yml files can be defined for integration and E2E acceptance testing. These files need to be located in your project's SCM source code tree. Please review Andon demo application for examples. The project must be using GIT as a version control system.
+To fully utilize Andon possibilities, like create test environments on Andon host you need to have Docker image and Docker Compose files created for the system under test (SUT) components. *.andon.yml files can be defined for integration and E2E acceptance testing. These files need to be located in your project's SCM source code tree. Please review Andon demo application for examples (https://github.com/tieto-devops-demos). Your projects must be using GIT as a version control system.
 
 If you use CA Service Virtualization (SV) you need to have an SV MARI file of your recordings added to the SCM project tree where you want to use them. The instructions for recording existing interfaces are in the [SV User Guide](https://docops.ca.com/devtest-solutions/8-0/en/using/using-ca-service-virtualization).
 
@@ -66,7 +66,7 @@ You can deploy Andon from Tieto DevOps Space or by contacting Andon-users for an
 
 ## Setup
 
-1. Open Andon Engine url (http://\<hostname\>) in browser.
+1. Open Andon Engine url (https://\<hostname\>) in browser and accept possible self signed certificates.
 
   ![Andon Engine UI](https://github.com/tieto-andon/andon/blob/master/pics/Andon_repos.png)
   Andon Engine UI
