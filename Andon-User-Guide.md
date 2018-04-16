@@ -95,9 +95,9 @@ You can deploy Andon from Tieto DevOps Space or by contacting Andon-users for an
   ![GoCD credentials and Agent versions](https://github.com/tieto-andon/andon/blob/master/pics/Andon_services.png)
   Image: Andon addtional services
 
-  - Select **Add Service** to add more 3rd party services to be accessed when running GoCD jobs. For example, there is SonarQube predefined for you to utilize usign docker-compose format. 
+  - Select **Add Service** to add more 3rd party services to be accessed when running GoCD jobs. For example, there is SonarQube predefined for you to utilize using docker-compose format. 
 
-3. Select GoCD
+3. Select GoCD Pipelines to open GoCD
 
   - Pipelines are created and you can see all projects that were defined earlier. More information from [GoCD user guide](https://github.com/gocd/docs.go.cd) 
 
@@ -111,9 +111,13 @@ You can deploy Andon from Tieto DevOps Space or by contacting Andon-users for an
 
   Image 6: Example of the project pipeline in GoCD.
 
-## Andon.yml parameters
-Andon.yml is configuration file for Andon.
-Every project needs to have its own andon.yml-file which should be placed in the projects in the projects root directory.
+## *.andon.yml parameters
+<service>.andon.yml is the configuration file for Andon, which is a fork from GoCD Elastic Plugin (https://github.com/gocd-contrib/docker-elastic-agents) and gocd-yaml-config-plugin. *Only* part we have added to the YML part is the "andon" section under *job* configuration. See example projects for example in https://github.com/tieto-devops-demos
+
+Format YML quide for these *.andon.yml are located here https://github.com/tomzo/gocd-yaml-config-plugin   
+
+Every project needs to have its own <service>.andon.yml-file which should be placed in the projects in the projects root directory. You can have multiple *.andon.yml files in one repository. There is usually one different repo for all of the pipelines.  
+
 ### General
 General is optional, common pipeline properties which are defined for whole project.
 ```yml
